@@ -33,6 +33,18 @@ A configuração é validada uma vez no boot (`src/config/config.ts`):
 | `LOCATIONIQ_API_KEY` | para geocoding e rotas | Segredo, somente no backend |
 | `FRONTEND_ORIGIN` | não | Só se o frontend estiver em outra origem |
 
+### Banco indisponível e plano gratuito da Supabase
+
+O plano **free** da Supabase **pausa o projeto depois de ~7 dias sem uso**. Para isso não derrubar tudo:
+- **O app não espera o banco para subir.** `/health` e o modo visitante (`/api/guest/*`) funcionam com o banco fora. Login, funcionários e rotas respondem `503 PRIVATE_API_UNAVAILABLE` ("Banco de dados temporariamente indisponível"), e o frontend mostra isso em vez de pedir login de novo.
+- **A conexão é preguiçosa e se recupera sozinha.** A primeira rota privada conecta. Uma falha fica guardada por 15 s e depois o app tenta de novo, sem precisar de redeploy.
+- **Keepalive:** um cron da Vercel (`vercel.json`, 1x por dia às 08:17 de Brasília) chama `GET /api/internal/keepalive`.
+  - O endpoint só executa `select 1` e devolve `{ok: true}`.
+  - Não lê nem grava dados, e tem limite de 1 chamada ao banco a cada 30 s por instância.
+  - Com o banco pausado, responde 503.
+
+O cron **reduz o risco, mas não substitui o plano Pro**: a Supabase pode mudar o critério de inatividade, e o free não tem backup. Para uso oficial pela empresa, o caminho é o Supabase Pro.
+
 Nenhum segredo deve ir para uma variável `VITE_*`: elas entram no bundle público.
 
 O backend fica disponível em `http://localhost:3000`.

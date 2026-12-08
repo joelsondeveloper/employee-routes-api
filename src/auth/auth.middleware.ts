@@ -1,6 +1,7 @@
 import type {NextFunction, Request, RequestHandler, Response} from "express";
 import type {AuthService} from "./auth.types.js";
 import {AuthConfigurationError, InvalidGoogleTokenError} from "./google-auth.service.js";
+import {isDatabaseUnavailableError} from "../database/database-gate.js";
 
 export function createRequireAuth(service: AuthService): RequestHandler {
   return async (request: Request, response: Response, next: NextFunction) => {
@@ -16,6 +17,8 @@ export function createRequireAuth(service: AuthService): RequestHandler {
       request.auth = await service.authenticate(token);
       return next();
     } catch (error) {
+      // Database down mid-request: let the app error handler answer 503 and re-check the database.
+      if (isDatabaseUnavailableError(error)) return next(error);
       if (error instanceof AuthConfigurationError) return response.status(500).json({error: {code: "AUTH_CONFIGURATION", message: "A autenticação não está configurada."}});
       if (error instanceof InvalidGoogleTokenError || (error instanceof Error && error.message.includes("no local account"))) {
         return response.status(401).json({error: {code: "UNAUTHENTICATED", message: "Sua sessão expirou. Faça login novamente."}});

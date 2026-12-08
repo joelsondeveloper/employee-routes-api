@@ -1,6 +1,7 @@
 import { Router, type Request, type Response } from "express";
 import type {EmployeeRepository} from "../database/repository.types.js";
 import {tenantId} from "../auth/tenant.js";
+import {DATABASE_UNAVAILABLE_BODY, isDatabaseUnavailableError} from "../database/database-gate.js";
 import { company } from "../company/company.config.js";
 import type { Employee } from "../employees/employee.types.js";
 import { optimizeEmployeeRoutes } from "./employee-route-optimization.service.js";
@@ -39,7 +40,7 @@ export function tooManyEmployees(count: number): HttpErrorResponse | undefined {
 }
 
 export function logOptimization(kind: "optimize" | "recalculate" | "guest-optimize" | "guest-recalculate", employees: number, result: EmployeeRouteOptimizationResult): void {
-  console.info("OPTIMIZATION_COMPLETED", {kind, employees, groups: result.groups.length, issues: result.issues.length,
+  console.info("OPTIMIZATION_COMPLETED", {kind, employees, groups: result.groups.length, acceptedGroups: result.summary.acceptableGroups, issues: result.issues.length,
     externalCalls: result.diagnostics?.externalCalls, durationMs: result.diagnostics?.durationMs, profile: result.optimizationProfile});
 }
 
@@ -181,6 +182,7 @@ export function responseForResult(result: EmployeeRouteOptimizationResult, emplo
 }
 
 export function optimizationErrorResponse(error: unknown): {status: number; body: HttpErrorResponse} {
+  if (isDatabaseUnavailableError(error)) return {status: 503, body: {error: {...DATABASE_UNAVAILABLE_BODY.error}}};
   if (error instanceof OptimizationBudgetExceededError) {
     console.error("OPTIMIZATION_BUDGET_EXCEEDED", {budgetMs: error.budgetMs, externalCalls: error.externalCalls});
     return {status: 504, body: {error: {code: "OPTIMIZATION_TIME_BUDGET_EXCEEDED", message: "A otimização excedeu o tempo máximo. Tente com menos funcionários."}}};

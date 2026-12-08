@@ -19,6 +19,7 @@ export const apiErrorMessages: Record<string, string> = {
   GEOCODING_PROVIDER_UNAVAILABLE: "O serviço de localização está temporariamente indisponível.",
   INVALID_GEOCODING_INPUT: "Informe um endereço para localizar.",
   INTERNAL_ERROR: "Ocorreu um erro inesperado no servidor.",
+  PRIVATE_API_UNAVAILABLE: "Banco temporariamente indisponível. Tente novamente em instantes; o modo visitante continua funcionando.",
 };
 
 export function friendlyApiError(code?: string, fallback = "Não foi possível concluir a operação."): string {
