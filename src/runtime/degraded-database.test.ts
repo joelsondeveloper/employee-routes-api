@@ -32,7 +32,7 @@ test("buildApp boots without waiting for an unreachable database; guest works, p
     assert.equal((await fetch(`${url}/health`)).status, 200);
     const guest = await fetch(`${url}/api/guest/employees`);
     assert.equal(guest.status, 200);
-    assert.equal(((await guest.json()) as unknown[]).length, 12);
+    assert.equal(((await guest.json()) as unknown[]).length, 30);
     for (const [method, path] of [["GET", "/employees"], ["GET", "/api/auth/me"], ["POST", "/api/auth/google"], ["POST", "/api/routes/optimize"]] as const) {
       const response = await fetch(`${url}${path}`, {method, headers: json, ...(method === "POST" ? {body: "{}"} : {})});
       assert.equal(response.status, 503, `${method} ${path}`);
@@ -61,7 +61,7 @@ test("guest optimization runs end to end while the database is down", async () =
     const optimized = await fetch(`${url}/api/guest/routes/optimize`, {method: "POST", headers: json, body: JSON.stringify({employees})});
     assert.equal(optimized.status, 200);
     const result = await optimized.json() as {groups: unknown[]; summary: {totalEmployees: number}};
-    assert.equal(result.summary.totalEmployees, 12);
+    assert.equal(result.summary.totalEmployees, 30);
     assert.ok(result.groups.length > 0);
     assert.equal((await fetch(`${url}/employees`)).status, 503);
   });

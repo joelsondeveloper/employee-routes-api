@@ -13,11 +13,17 @@ import type {GeocodingRouteDependencies} from "../geocoding/geocoding.routes.js"
 import {DEMO_EMPLOYEES} from "../demo/demo-employees.js";
 import {resolveOptimizationConfig} from "../optimization/optimization-behavior.config.js";
 
-const MAX_EMPLOYEES = 12;
+/** Matches the 30-employee demo dataset; keep in sync with the frontend guest cap. */
+export const GUEST_MAX_EMPLOYEES = 30;
 const MAX_STRING_LENGTH = 300;
 const WINDOW_MS = 60_000;
-const OPTIMIZE_LIMIT = 3;
-const GEOCODE_LIMIT = 10;
+/**
+ * Per client: generous, because in a meeting room everyone leaves through the
+ * same public IP (NAT). Global (per function instance): protects the LocationIQ
+ * quota; a 30-employee optimization costs about 3 Matrix requests.
+ */
+export const GUEST_LIMITS = {optimizePerClient: 6, geocodePerClient: 10, optimizeGlobal: 60} as const;
+const GLOBAL_KEY = "*";
 
 interface RateBucket {count: number; resetAt: number}
 export interface GuestRouteDependencies {
@@ -28,22 +34,48 @@ export interface GuestRouteDependencies {
   now?: () => number;
 }
 
-function clientKey(request: Request): string {
-  return request.ip || request.socket.remoteAddress || "unknown";
+/**
+ * The client IP. Inside the Vercel function the socket is always 127.0.0.1, so
+ * keying on it made one shared bucket for every visitor. Vercel's edge sets
+ * x-vercel-forwarded-for (and x-real-ip) to the real client address and
+ * overwrites any value the client sent, so it is safe to key on.
+ */
+export function guestClientKey(request: Request): string {
+  const header = request.header("x-vercel-forwarded-for") ?? request.header("x-real-ip");
+  const first = header?.split(",")[0]?.trim();
+  return first || request.socket.remoteAddress || "unknown";
 }
 
-function rateLimit(buckets: Map<string, RateBucket>, limit: number, now: () => number) {
+function take(buckets: Map<string, RateBucket>, key: string, limit: number, current: number): {allowed: boolean; retryAfterSeconds: number} {
+  if (buckets.size > 5_000) {
+    for (const [stale, bucket] of buckets) if (bucket.resetAt <= current) buckets.delete(stale);
+  }
+  const existing = buckets.get(key);
+  const bucket = !existing || existing.resetAt <= current ? {count: 0, resetAt: current + WINDOW_MS} : existing;
+  bucket.count += 1;
+  buckets.set(key, bucket);
+  return {allowed: bucket.count <= limit, retryAfterSeconds: Math.max(1, Math.ceil((bucket.resetAt - current) / 1000))};
+}
+
+function tooMany(response: Response, retryAfterSeconds: number, message: string): void {
+  response.setHeader("Retry-After", retryAfterSeconds);
+  response.status(429).json({error: {code: "GUEST_RATE_LIMITED", message, retryAfterSeconds}});
+}
+
+function rateLimit(buckets: Map<string, RateBucket>, perClient: number, now: () => number, global?: {buckets: Map<string, RateBucket>; limit: number}) {
   return (request: Request, response: Response, next: () => void): void => {
     const current = now();
-    const key = clientKey(request);
-    const existing = buckets.get(key);
-    const bucket = !existing || existing.resetAt <= current ? {count: 0, resetAt: current + WINDOW_MS} : existing;
-    bucket.count += 1;
-    buckets.set(key, bucket);
-    if (bucket.count > limit) {
-      response.setHeader("Retry-After", Math.ceil((bucket.resetAt - current) / 1000));
-      response.status(429).json({error: {code: "GUEST_RATE_LIMITED", message: "A demonstração recebeu muitas solicitações. Tente novamente em alguns instantes."}});
+    const client = take(buckets, guestClientKey(request), perClient, current);
+    if (!client.allowed) {
+      tooMany(response, client.retryAfterSeconds, `Você fez várias tentativas seguidas. Aguarde ${client.retryAfterSeconds} s e tente de novo.`);
       return;
+    }
+    if (global) {
+      const shared = take(global.buckets, GLOBAL_KEY, global.limit, current);
+      if (!shared.allowed) {
+        tooMany(response, shared.retryAfterSeconds, `A demonstração está com muitos acessos agora. Tente de novo em ${shared.retryAfterSeconds} s.`);
+        return;
+      }
     }
     next();
   };
@@ -65,7 +97,7 @@ function validEmployee(value: unknown): value is Employee {
 
 function parseEmployees(value: unknown): {employees?: Employee[]; error?: string} {
   if (!Array.isArray(value) || value.length === 0) return {error: "Informe ao menos um funcionário."};
-  if (value.length > MAX_EMPLOYEES) return {error: `O modo visitante permite no máximo ${MAX_EMPLOYEES} funcionários por otimização.`};
+  if (value.length > GUEST_MAX_EMPLOYEES) return {error: `O modo visitante permite no máximo ${GUEST_MAX_EMPLOYEES} funcionários por otimização.`};
   if (value.some((employee) => !validEmployee(employee))) return {error: "Cada funcionário deve conter dados e coordenadas válidos."};
   const employees = value as Employee[];
   if (new Set(employees.map((employee) => employee.id)).size !== employees.length) return {error: "A lista não pode conter funcionários duplicados."};
@@ -97,10 +129,11 @@ export function createGuestRouter(dependencies: GuestRouteDependencies = {}): Ro
   const now = dependencies.now ?? (() => Date.now());
   const optimizeBuckets = new Map<string, RateBucket>();
   const geocodeBuckets = new Map<string, RateBucket>();
+  const optimizeGlobal = {buckets: new Map<string, RateBucket>(), limit: GUEST_LIMITS.optimizeGlobal};
   const router = Router();
 
   router.get("/employees", (_request, response) => response.json(employees));
-  router.post("/geocoding/preview", rateLimit(geocodeBuckets, GEOCODE_LIMIT, now), async (request, response) => {
+  router.post("/geocoding/preview", rateLimit(geocodeBuckets, GUEST_LIMITS.geocodePerClient, now), async (request, response) => {
     const address = request.body?.address;
     if (typeof address !== "string" || !address.trim() || address.length > MAX_STRING_LENGTH) return response.status(400).json({error: {code: "INVALID_GEOCODING_INPUT", message: "Informe um endereço válido para localizar."}});
     try { return response.json(await geocode(address.trim())); }
@@ -112,7 +145,7 @@ export function createGuestRouter(dependencies: GuestRouteDependencies = {}): Ro
     }
   });
 
-  router.post("/routes/optimize", rateLimit(optimizeBuckets, OPTIMIZE_LIMIT, now), async (request, response) => {
+  router.post("/routes/optimize", rateLimit(optimizeBuckets, GUEST_LIMITS.optimizePerClient, now, optimizeGlobal), async (request, response) => {
     const parsed = parseEmployees(request.body?.employees);
     if (parsed.error) return response.status(400).json({error: {code: "INVALID_GUEST_REQUEST", message: parsed.error}});
     const selected = parsed.employees!;
@@ -133,7 +166,7 @@ export function createGuestRouter(dependencies: GuestRouteDependencies = {}): Ro
     }
   });
 
-  router.post("/routes/recalculate", rateLimit(optimizeBuckets, OPTIMIZE_LIMIT, now), async (request, response) => {
+  router.post("/routes/recalculate", rateLimit(optimizeBuckets, GUEST_LIMITS.optimizePerClient, now, optimizeGlobal), async (request, response) => {
     const parsed = parseEmployees(request.body?.employees);
     if (parsed.error) return response.status(400).json({error: {code: "INVALID_GUEST_REQUEST", message: parsed.error}});
     const selected = parsed.employees!;

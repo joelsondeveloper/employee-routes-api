@@ -23,13 +23,13 @@ test("guest dataset is public and optimization accepts only validated selections
     const list = await fetch(`${url}/api/guest/employees`);
     assert.equal(list.status, 200);
     const dataset = await list.json() as Employee[];
-    assert.equal(dataset.length, 12);
-    assert.equal(new Set(dataset.map((item) => item.id)).size, 12);
-    assert.equal(new Set(dataset.map((item) => item.phone)).size, 12);
+    assert.equal(dataset.length, 30);
+    assert.equal(new Set(dataset.map((item) => item.id)).size, 30);
+    assert.equal(new Set(dataset.map((item) => item.phone)).size, 30);
     assert.ok(dataset.every((item) => Number.isFinite(item.latitude) && item.latitude >= -9 && item.latitude <= -7 && Number.isFinite(item.longitude) && item.longitude >= -36 && item.longitude <= -34));
     const valid = await fetch(`${url}/api/guest/routes/optimize`, {method: "POST", headers: {"content-type": "application/json"}, body: JSON.stringify({employees: [employee("guest-local")]})});
     assert.equal(valid.status, 200);
-    const tooMany = await fetch(`${url}/api/guest/routes/optimize`, {method: "POST", headers: {"content-type": "application/json"}, body: JSON.stringify({employees: Array.from({length: 13}, (_, index) => employee(`e-${index}`))})});
+    const tooMany = await fetch(`${url}/api/guest/routes/optimize`, {method: "POST", headers: {"content-type": "application/json"}, body: JSON.stringify({employees: Array.from({length: 31}, (_, index) => employee(`e-${index}`))})});
     assert.equal(tooMany.status, 400);
     const invalid = await fetch(`${url}/api/guest/routes/optimize`, {method: "POST", headers: {"content-type": "application/json"}, body: JSON.stringify({employees: [{...employee("bad"), latitude: Number.NaN}]})});
     assert.equal(invalid.status, 400);
@@ -42,9 +42,14 @@ test("guest rate limit and manual group validation are enforced", async () => {
     const request = () => fetch(`${url}/api/guest/routes/optimize`, {method: "POST", headers: {"content-type": "application/json"}, body: JSON.stringify(body)});
     const recalc = await fetch(`${url}/api/guest/routes/recalculate`, {method: "POST", headers: {"content-type": "application/json"}, body: JSON.stringify({employees: [employee("guest-local")], groups: [{groupNumber: 1, employeeIds: ["missing"]}]})});
     assert.equal(recalc.status, 400);
-    assert.equal((await request()).status, 200);
-    assert.equal((await request()).status, 200);
-    assert.equal((await request()).status, 429);
+    // 6 per client per minute (GUEST_LIMITS.optimizePerClient); the recalculation above counted as one.
+    for (let i = 0; i < 5; i++) assert.equal((await request()).status, 200);
+    const limited = await request();
+    assert.equal(limited.status, 429);
+    const limitedBody = await limited.json() as {error: {code: string; message: string; retryAfterSeconds: number}};
+    assert.equal(limitedBody.error.code, "GUEST_RATE_LIMITED");
+    assert.match(limitedBody.error.message, /Aguarde \d+ s/);
+    assert.ok(Number(limited.headers.get("retry-after")) > 0);
     assert.equal((await request()).status, 429);
   });
 });
@@ -69,4 +74,24 @@ test("privateApi unavailable keeps guest optimization working and never builds p
     await new Promise<void>((resolve, reject) => server.close((error) => error ? reject(error) : resolve()));
     if (previous === undefined) delete process.env.DATABASE_URL; else process.env.DATABASE_URL = previous;
   }
+});
+
+test("guest rate limit is per client (Vercel's x-vercel-forwarded-for), with a global safety cap", async () => {
+  const {GUEST_LIMITS} = await import("./guest.routes.js");
+  await withServer(async (url) => {
+    const from = (ip: string) => fetch(`${url}/api/guest/routes/optimize`, {method: "POST", headers: {"content-type": "application/json", "x-vercel-forwarded-for": ip}, body: JSON.stringify({employees: [employee("guest-local")]})});
+    for (let i = 0; i < GUEST_LIMITS.optimizePerClient; i++) assert.equal((await from("203.0.113.1")).status, 200);
+    assert.equal((await from("203.0.113.1")).status, 429, "the same client is limited");
+    assert.equal((await from("203.0.113.2")).status, 200, "another visitor is not affected");
+    // Spread the remaining global budget over many clients, then the cap applies to everyone.
+    let used = GUEST_LIMITS.optimizePerClient + 1;
+    for (let client = 3; used < GUEST_LIMITS.optimizeGlobal; client++) {
+      for (let i = 0; i < GUEST_LIMITS.optimizePerClient && used < GUEST_LIMITS.optimizeGlobal; i++, used++) {
+        assert.equal((await from(`203.0.113.${client}`)).status, 200);
+      }
+    }
+    const capped = await from("198.51.100.7");
+    assert.equal(capped.status, 429);
+    assert.match(((await capped.json()) as {error: {message: string}}).error.message, /muitos acessos/);
+  });
 });

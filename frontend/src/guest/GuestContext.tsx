@@ -6,7 +6,7 @@ import type {Employee} from "../types/api";
 const STORAGE_KEY = "employee-routes-guest-data";
 // Bump the schema when the built-in dataset changes so browsers do not keep
 // an older guest dataset after the next deployment.
-const STORAGE_VERSION = 2;
+const STORAGE_VERSION = 3; // 3: 30-employee demo (was 12)
 
 interface GuestStorage {version: number; employees: Employee[]}
 interface GuestValue {

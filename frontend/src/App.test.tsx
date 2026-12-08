@@ -70,6 +70,9 @@ it("selects groups by keyboard and exposes map selection and sequence disclaimer
   await user.click(screen.getByRole("checkbox", {name: /Ana/}));
   await user.click(screen.getByRole("button", {name: "Gerar rotas para 1"}));
   const select = await screen.findByRole("button", {name: "Selecionar carro 4"});
+  // The map opens on the whole operation; no car is pre-selected.
+  expect(screen.getByText("Todas as paradas")).toBeVisible();
+  expect(screen.getAllByRole("button", {name: /^Selecionar carro/}).every((button) => button.getAttribute("aria-pressed") === "false")).toBe(true);
   select.focus();
   await user.keyboard(" ");
   expect(select).toHaveAttribute("aria-pressed", "true");
