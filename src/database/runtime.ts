@@ -22,7 +22,7 @@ export interface PostgresRuntime {
  */
 export function createPostgresRuntime(database: DatabaseConfig): PostgresRuntime {
   const {pool, tls} = createPostgresPool(database);
-  const gate = new DatabaseGate(async () => { await runPostgresMigrations(pool); }, {
+  const gate = new DatabaseGate(async () => { await runPostgresMigrations(pool, {forbidPublicSchema: database.forbidPublicSchema ?? false}); }, {
     onReady: () => console.info("DATABASE_READY", {tls: tls.mode, ...(tls.servername ? {servername: tls.servername} : {}), poolMax: database.poolMax}),
     onUnavailable: (error) => console.warn("DATABASE_UNAVAILABLE", {error: describeDatabaseError(error)}),
   });

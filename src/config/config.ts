@@ -15,6 +15,8 @@ export interface DatabaseConfig {
   poolMax: number;
   /** PEM of the CA that signs the Supabase pooler certificate. */
   caCert?: string;
+  /** Production: migrations refuse to run in the shared `public` schema. */
+  forbidPublicSchema?: boolean;
 }
 
 export interface AppConfig {
@@ -109,7 +111,7 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): LoadedConfig {
     nodeEnv: values.NODE_ENV,
     port: values.PORT,
     locationIqConfigured: Boolean(values.LOCATIONIQ_API_KEY),
-    ...(values.DATABASE_URL ? {database: {url: values.DATABASE_URL, poolMax: values.DATABASE_POOL_MAX, ...(values.DATABASE_CA_CERT ? {caCert: values.DATABASE_CA_CERT} : {})}} : {}),
+    ...(values.DATABASE_URL ? {database: {url: values.DATABASE_URL, poolMax: values.DATABASE_POOL_MAX, forbidPublicSchema: values.NODE_ENV === "production", ...(values.DATABASE_CA_CERT ? {caCert: values.DATABASE_CA_CERT} : {})}} : {}),
     ...(googleClientId ? {googleClientId} : {}),
     ...(values.SESSION_SECRET ? {sessionSecret: values.SESSION_SECRET} : {}),
     ...(values.FRONTEND_ORIGIN ? {frontendOrigin: values.FRONTEND_ORIGIN} : {}),

@@ -25,13 +25,25 @@ A configuração é validada uma vez no boot (`src/config/config.ts`):
 
 | Variável | Obrigatória | Observação |
 |---|---|---|
-| `DATABASE_URL` | para login e dados | Sem ela, a API serve só `/health` e o modo visitante. As migrations rodam no boot |
+| `DATABASE_URL` | para login e dados | Sem ela, a API serve só `/health` e o modo visitante |
 | `DATABASE_CA_CERT` | em produção com banco | PEM da CA do banco. Com ela, o TLS é verificado no código e qualquer `sslmode` da URL é removido |
 | `DATABASE_POOL_MAX` | não (padrão 10) | Inteiro de 1 a 50 |
 | `GOOGLE_CLIENT_ID` | em produção com banco | Público (o frontend usa o mesmo valor em `VITE_GOOGLE_CLIENT_ID`) |
 | `SESSION_SECRET` | em produção com banco | Pelo menos 32 caracteres (`openssl rand -base64 48`) |
 | `LOCATIONIQ_API_KEY` | para geocoding e rotas | Segredo, somente no backend |
 | `FRONTEND_ORIGIN` | não | Só se o frontend estiver em outra origem |
+
+### Migrations
+
+As migrations ficam em `src/database/postgres-migrations.ts`: são versionadas, só avançam e cada uma roda na sua própria transação.
+- **Onde rodam:** no build de produção da Vercel (`npm run migrate` no `buildCommand`), com as mesmas variáveis do app.
+  - Previews nunca tocam no banco.
+  - Localmente, use `npm run migrate -- --local`.
+- **Banco fora no build:** o build **não** falha. Ele avisa `MIGRATIONS_DEFERRED`, e o app migra na primeira rota privada.
+- **Migration com erro, schema `public` ou configuração inválida:** o build falha, e a versão anterior continua no ar.
+- **Concorrência:** a trava `pg_advisory_xact_lock` vale para a transação de cada migration e funciona no pooler da Supabase em modo transação. Dois deploys ao mesmo tempo aplicam cada versão uma única vez.
+- **Proteção do schema compartilhado:** em produção, o runner se recusa a rodar se o schema atual for `public`, que é compartilhado com outra aplicação.
+- **Testes com PostgreSQL real:** rodam no CI (service container). Localmente: `TEST_DATABASE_URL=postgresql://... npm test`; sem essa variável, esses testes são pulados.
 
 ### Banco indisponível e plano gratuito da Supabase
 
