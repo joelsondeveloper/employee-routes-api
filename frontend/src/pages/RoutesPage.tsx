@@ -88,10 +88,9 @@ function Results({result, manuallyModified, onEdit, onExport}: {result: Optimiza
   const issueEmployees = result.summary.totalEmployees - routedCount;
   const anomalous = result.groups.filter(isAnomalousGroup);
   return <>
+    <SummaryCards summary={result.summary} issueCount={result.issues.length} />
     {manuallyModified && <p className="section-note result-context">Modificada manualmente · métricas recalculadas</p>}
     {result.optimizationProfile && <div className="result-context"><p className="section-note">Perfil aplicado: {result.optimizationProfile === "CONSERVATIVE" ? "Conservador (experimental)" : result.optimizationProfile === "CUSTOM" ? "Personalizado" : "Normal"}</p>{result.appliedOptimizationConfig && <details className="optimization-applied"><summary>Ver configuração aplicada</summary><span>Score mínimo: {result.appliedOptimizationConfig.minimumCompatibilityScore}</span><span>Direção: {result.appliedOptimizationConfig.maxDirectionDifference}° · proximidade: {result.appliedOptimizationConfig.maxProximityKm} km · diferença de distância: {result.appliedOptimizationConfig.maxDistanceDifferenceKm} km</span><span>Desvio rodoviário: {Math.round(result.appliedOptimizationConfig.maxAverageExtraDurationSeconds / 60)} min médio · {Math.round(result.appliedOptimizationConfig.maxExtraDurationSeconds / 60)} min máximo</span></details>}</div>}
-    <SummaryCards summary={result.summary} issueCount={result.issues.length} />
-    <p className="section-note result-context">Resultado desta sessão. Os dados podem ser revistos em Funcionários; gere novamente após alterações.</p>
     <div className="results-layout">
       <section className="groups-column" aria-labelledby="groups-title">
         <div className="section-heading"><div><h2 className="section-title" id="groups-title">Grupos de transporte</h2>
@@ -105,12 +104,11 @@ function Results({result, manuallyModified, onEdit, onExport}: {result: Optimiza
       {result.groups.length > 0 && <aside className="map-panel" id="route-map" aria-label="Mapa de paradas">
         <div className="map-panel-header"><div><h2 className="map-title">Mapa de paradas</h2>
           <div className="map-caption" aria-live="polite">{selectedGroup ? `Carro ${selectedGroup.groupNumber} em destaque` : "Todas as paradas"}</div>
-        </div><MapPinned size={19} /></div>
+        </div>{selectedGroup ? <button className="button button-quiet map-reset" onClick={() => setSelectedNumber(undefined)}>Ver todos</button> : <MapPinned size={19} aria-hidden="true" />}</div>
         <RouteMap groups={result.groups} selectedGroup={selectedGroup} />
-        <div className="map-legend"><span className="legend-item"><span className="legend-dot origin" />Empresa</span>
-          <span className="legend-item"><span className="legend-dot by-car" />Cor = carro</span>
-          <span className="legend-item"><span className="legend-dot dashed" />Requer atenção</span>
-          <button className="button button-quiet" onClick={() => setSelectedNumber(undefined)}>Ver todos</button>
+        <div className="map-legend"><span className="legend-item"><span className="legend-dot origin" aria-hidden="true" />Empresa</span>
+          <span className="legend-item"><span className="legend-dot by-car" aria-hidden="true" />Cor e número = carro</span>
+          <span className="legend-item"><span className="legend-line dashed" aria-hidden="true" />Tracejado = requer atenção</span>
         </div>
         <p className="map-disclaimer">A linha indica a sequência das paradas, não o trajeto pelas ruas.</p>
       </aside>}
@@ -123,7 +121,7 @@ function Results({result, manuallyModified, onEdit, onExport}: {result: Optimiza
           <span>Verifique a localização cadastrada. Este aviso não altera o status da rota.</span></div>
       </div>)}</div>
     </div>}
-    <p className="section-note result-context">{routedCount} funcionários em {result.groups.length} carros calculáveis; {issueEmployees} {issueEmployees === 1 ? "identificado" : "identificados"} em problemas.</p>
+    <p className="section-note result-context">{routedCount} funcionários em {result.groups.length} carros calculáveis; {issueEmployees} {issueEmployees === 1 ? "identificado" : "identificados"} em problemas. Resultado desta sessão: revise os dados em Funcionários e gere novamente após alterações.</p>
   </>;
 }
 
@@ -176,7 +174,7 @@ export function RoutesPage({employeeCount, mode = "normal", employees: guestEmpl
   const exportResult = (kind: "uber" | "json" | "csv" | "text") => { if (!state.result) return; if (kind === "uber") { const previews = buildUberPreview(state.result, employees); setExportPreview(JSON.stringify(previews, null, 2)); } else { const content = kind === "json" ? internalJson(state.result, employees) : kind === "csv" ? operationalCsv(state.result, employees) : routeText(state.result); const blob = new Blob([content], {type: kind === "csv" ? "text/csv;charset=utf-8" : "text/plain;charset=utf-8"}); const url = URL.createObjectURL(blob); const anchor = document.createElement("a"); anchor.href = url; anchor.download = `rotas.${kind === "json" ? "json" : kind === "csv" ? "csv" : "txt"}`; anchor.click(); URL.revokeObjectURL(url); } };
   return <>
     <div className="page-heading">
-      <div><p className="eyebrow">Planejamento operacional</p><h1 className="page-title">Rotas de transporte</h1>
+      <div><h1 className="page-title">Rotas de transporte</h1>
         <p className="page-description">Organize automaticamente o transporte dos funcionários após o expediente.</p></div>
       <div className="page-heading-actions">
         <button className="button button-primary" onClick={openSelection} disabled={loading || employees.length === 0}><RouteIcon size={16} />
@@ -186,7 +184,7 @@ export function RoutesPage({employeeCount, mode = "normal", employees: guestEmpl
     </div>
     <OptimizationSettings value={optimizationSettings} onChange={setOptimizationSettings} disabled={loading} />
     {mode === "guest" && <section className="demo-banner" role="status">
-      <div><strong>Modo visitante</strong><span>{employees.length} {employees.length === 1 ? "funcionário disponível" : "funcionários disponíveis"}. Cadastros salvos somente neste navegador; dados da rota são enviados ao servidor durante o cálculo.</span></div>
+      <p><strong>Modo visitante</strong> <span>· {employees.length} {employees.length === 1 ? "funcionário disponível" : "funcionários disponíveis"}, fictícios. Cadastros ficam só neste navegador; a rota é calculada no servidor.</span></p>
     </section>}
     {employeeLoadError && state.status === "idle" && <p className="form-error" role="alert">{employeeLoadError}</p>}
     {state.status === "idle" && <EmptyRoutes onOptimize={openSelection} employeeCount={mode === "guest" ? employees.length : employeeCount} />}

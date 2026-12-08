@@ -25,3 +25,12 @@ export function formatElapsed(seconds: number): string {
   if (minutes === 0) return `${remainingSeconds}s`;
   return `${minutes}min ${String(remainingSeconds).padStart(2, "0")}s`;
 }
+
+/** Whole minutes for people reading a route at a glance: "20 min", "< 1 min", "1 h 05 min". */
+export function formatMinutes(seconds: number): string {
+  if (seconds <= 0) return "0 min";
+  if (seconds < 60) return "< 1 min";
+  const minutes = Math.round(seconds / 60);
+  if (minutes < 60) return `${minutes} min`;
+  return `${Math.floor(minutes / 60)} h ${String(minutes % 60).padStart(2, "0")} min`;
+}
