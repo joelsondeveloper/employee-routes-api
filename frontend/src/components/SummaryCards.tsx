@@ -1,13 +1,15 @@
-import {AlertTriangle, CarFront, CheckCircle2, CircleAlert, Users} from "lucide-react";
 import type {OptimizationSummary} from "../types/api";
 
+/** One strip instead of five cards: the whole run reads in a single line, at any width. */
 export function SummaryCards({summary, issueCount}: {summary: OptimizationSummary; issueCount: number}) {
-  const cards = [
-    {label: "Funcionários", value: summary.totalEmployees, caption: "no planejamento", icon: Users, className: ""},
-    {label: "Carros", value: summary.totalGroups, caption: "grupos formados", icon: CarFront, className: ""},
-    {label: "Rotas válidas", value: summary.acceptableGroups, caption: "prontas para operar", icon: CheckCircle2, className: "success"},
-    {label: "Requer atenção", value: summary.rejectedGroups, caption: "rotas fora da restrição", icon: AlertTriangle, className: "warning"},
-    {label: "Problemas", value: issueCount, caption: "dados ou roteamento", icon: CircleAlert, className: "issue"},
+  const items = [
+    {label: "funcionários", value: summary.totalEmployees, tone: ""},
+    {label: "carros", value: summary.totalGroups, tone: ""},
+    {label: "rotas válidas", value: summary.acceptableGroups, tone: "success"},
+    {label: "requer atenção", value: summary.rejectedGroups, tone: summary.rejectedGroups > 0 ? "warning" : ""},
+    {label: issueCount === 1 ? "problema" : "problemas", value: issueCount, tone: issueCount > 0 ? "issue" : ""},
   ];
-  return <div className="summary-grid">{cards.map(({label, value, caption, icon: Icon, className}) => <div className={`summary-card ${className}`} key={label}><div className="summary-card-label"><Icon size={14} />{label}</div><div className="summary-card-value">{value}</div><div className="summary-card-caption">{caption}</div></div>)}</div>;
+  return <dl className="summary-strip" aria-label="Resumo da otimização">{items.map(({label, value, tone}) =>
+    <div className={`summary-item ${tone}`} key={label}><dt className="summary-label">{label}</dt><dd className="summary-value">{value}</dd></div>)}
+  </dl>;
 }

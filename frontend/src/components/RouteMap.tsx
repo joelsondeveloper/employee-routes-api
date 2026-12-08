@@ -3,7 +3,7 @@ import {CircleMarker, MapContainer, Marker, Polyline, Popup, TileLayer, Tooltip,
 import L, {type LatLngBoundsExpression} from "leaflet";
 import type {RouteGroup, RouteStop} from "../types/api";
 import {groupPassengersByLocation} from "../lib/route-map-utils";
-import {carColor} from "../lib/car-colors";
+import {carColor, carInk} from "../lib/car-colors";
 
 function MapViewport({stops}: {stops: RouteStop[]}) {
   const map = useMap();
@@ -25,7 +25,7 @@ function MapViewport({stops}: {stops: RouteStop[]}) {
 function stopIcon(order: number, color: string, rejected: boolean): L.DivIcon {
   return L.divIcon({
     className: "stop-badge-icon",
-    html: `<span class="stop-badge${rejected ? " rejected" : ""}" style="--car-color:${color}">${order}</span>`,
+    html: `<span class="stop-badge${rejected ? " rejected" : ""}" style="--car-color:${color};--car-ink:${carInk(color)}">${order}</span>`,
     iconSize: [26, 26],
     iconAnchor: [13, 13],
   });
@@ -86,7 +86,9 @@ export function RouteMap({groups, selectedGroup}: {groups: RouteGroup[]; selecte
         </CircleMarker>;
       })}
       {selectedStops.length > 1 && <Polyline key={selectedGroup?.groupNumber} interactive={false} positions={selectedStops.map((stop) => [stop.latitude, stop.longitude] as [number, number])}
-        pathOptions={{color: carColor(selectedGroup!.groupNumber), weight: 3, opacity: .9, dashArray: "7 7"}} />}
+        pathOptions={{color: carColor(selectedGroup!.groupNumber), weight: 4, opacity: .9,
+          // Same code as the legend: a dashed line only for a car that needs attention.
+          dashArray: selectedGroup!.status === "REJECTED" ? "8 7" : undefined}} />}
       <MapViewport stops={stopsToFit} />
     </MapContainer>
   </div>;

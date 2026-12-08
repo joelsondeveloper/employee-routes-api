@@ -34,8 +34,11 @@ export function OptimizationSettings({value, onChange, disabled = false}: {value
     setCustom(next);
     onChange({optimizationProfile: "CUSTOM", optimizationConfig: next});
   };
-  return <section className="optimization-settings" aria-labelledby="optimization-settings-title">
-    <div className="optimization-settings-heading"><div><h2 id="optimization-settings-title" className="section-title">Perfil da otimização</h2><p className="section-note">Escolha quão conservadora deve ser a formação dos grupos nesta execução.</p></div></div>
+  const profileName = value.optimizationProfile === "CONSERVATIVE" ? "Conservador" : value.optimizationProfile === "CUSTOM" ? "Personalizado" : "Normal";
+  // Collapsed by default: the result, not the configuration, is what a first visit should see.
+  return <details className="optimization-settings">
+    <summary className="optimization-summary"><span id="optimization-settings-title" className="section-title">Perfil da otimização</span><span className="optimization-current">{profileName}</span></summary>
+    <p className="section-note optimization-intro">Escolha quão conservadora deve ser a formação dos grupos nesta execução.</p>
     <div className="optimization-profile-options" role="radiogroup" aria-label="Perfil da otimização">
       <label className="optimization-profile-option"><input type="radio" name="optimization-profile" checked={value.optimizationProfile === "NORMAL"} disabled={disabled} onChange={() => updateProfile("NORMAL")} /><span><strong>Normal</strong><small>Configuração atual validada.</small></span></label>
       <label className="optimization-profile-option"><input type="radio" name="optimization-profile" checked={value.optimizationProfile === "CONSERVATIVE"} disabled={disabled} onChange={() => updateProfile("CONSERVATIVE")} /><span><strong>Conservador <em>Experimental</em></strong><small>Usa limites mais restritivos para formar grupos.</small></span></label>
@@ -46,5 +49,5 @@ export function OptimizationSettings({value, onChange, disabled = false}: {value
       <div className="optimization-custom-actions"><button type="button" className="button button-quiet" disabled={disabled} onClick={() => {setCustom(DEFAULT_CUSTOM); onChange({optimizationProfile: "NORMAL"});}}>Restaurar Normal</button><span className="section-note">O maior desvio deve ser igual ou maior que o desvio médio.</span></div>
       {optimizationConfigError(value) && <p className="form-error" role="alert">{optimizationConfigError(value)}</p>}
     </div>}
-  </section>;
+  </details>;
 }
