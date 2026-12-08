@@ -136,6 +136,20 @@ describe("RoutesPage", () => {
     expect(optimize).toHaveBeenCalledTimes(2);
   });
 
+  it("shows the guest rate limit as a pause, not as a failure", async () => {
+    const guestEmployee = {id: "demo-01", name: "Lucas Almeida", address: "Centro, Cabo", phone: "(81) 99000-0001", latitude: -8.29, longitude: -35.03};
+    vi.spyOn(api, "optimizeGuestRoutes").mockRejectedValue(new ApiError(429, "GUEST_RATE_LIMITED"));
+    const user = userEvent.setup();
+    render(<RoutesPage mode="guest" employees={[guestEmployee]} />);
+
+    await user.click(screen.getAllByRole("button", {name: "Gerar rotas"})[0]!);
+    await user.click(screen.getByRole("checkbox", {name: /Lucas Almeida/}));
+    await user.click(screen.getByRole("button", {name: "Gerar rotas para 1"}));
+    await waitFor(() => expect(screen.getByRole("heading", {name: "Aguarde um instante"})).toBeInTheDocument());
+    expect(screen.queryByText("Não foi possível gerar as rotas")).not.toBeInTheDocument();
+    expect(screen.getByRole("button", {name: "Tentar novamente"})).toBeEnabled();
+  });
+
   it("keeps the editor open and shows an error when the manual recalculation fails", async () => {
     vi.spyOn(api, "optimizeRoutes").mockResolvedValue(resultFixture());
     const recalculate = vi.spyOn(api, "recalculateRoutes").mockRejectedValue(new ApiError(503, "ROUTING_PROVIDER_UNAVAILABLE"));

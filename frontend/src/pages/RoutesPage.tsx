@@ -1,4 +1,4 @@
-import {AlertCircle, Download, Edit3, MapPinned, RefreshCw, Route as RouteIcon} from "lucide-react";
+import {AlertCircle, Clock3, Download, Edit3, MapPinned, RefreshCw, Route as RouteIcon} from "lucide-react";
 import {useEffect, useRef, useState} from "react";
 import {useOptimization, type OptimizationMode} from "../hooks/useOptimization";
 import {api, ApiError} from "../services/api";
@@ -47,19 +47,19 @@ function LoadingRoutes({employeeCount}: {employeeCount: number}) {
     <div className="spinner" aria-hidden="true" />
     <h2 className="loading-title">Otimizando rotas...</h2>
     <p className="loading-copy">Estamos analisando {employeeCount} {employeeCount === 1 ? "funcionário" : "funcionários"} e seus trajetos. Costuma levar menos de um minuto.</p>
-    <div className="loading-activity" role="status" aria-live="polite">
-      <span className="loading-activity-dot" aria-hidden="true" />
-      <span>{activities[activityIndex]}</span>
-    </div>
+    <p className="sr-only" role="status" aria-live="polite">{activities[activityIndex]}</p>
+    <ol className="loading-steps" aria-hidden="true">{activities.map((activity, index) =>
+      <li key={activity} className={index === activityIndex ? "current" : index < activityIndex ? "past" : ""}>{activity}</li>)}</ol>
     <p className="loading-elapsed">Tempo decorrido: <strong>{formatElapsed(elapsedSeconds)}</strong></p>
-    <p className="loading-honesty">As mensagens indicam a atividade da operação; o resultado aparece quando o backend concluir o cálculo.</p>
+    <p className="loading-honesty">Etapas estimadas pelo tempo; o resultado aparece assim que o cálculo terminar.</p>
   </div></div>;
 }
 
-function ErrorRoutes({message, onRetry}: {message: string; onRetry: () => void}) {
-  return <div className="error-panel" role="alert"><div className="empty-inner">
-    <div className="error-icon"><AlertCircle size={25} /></div>
-    <h2 className="error-title">Não foi possível gerar as rotas</h2><p className="error-copy">{message}</p>
+function ErrorRoutes({message, onRetry, rateLimited = false}: {message: string; onRetry: () => void; rateLimited?: boolean}) {
+  // A rate limit is a pause, not a failure: neutral tone, its own title, same retry.
+  return <div className={`error-panel ${rateLimited ? "pause-panel" : ""}`} role="alert"><div className="empty-inner">
+    <div className="error-icon">{rateLimited ? <Clock3 size={25} /> : <AlertCircle size={25} />}</div>
+    <h2 className="error-title">{rateLimited ? "Aguarde um instante" : "Não foi possível gerar as rotas"}</h2><p className="error-copy">{message}</p>
     <button className="button button-secondary" onClick={onRetry}><RefreshCw size={15} />Tentar novamente</button>
   </div></div>;
 }
@@ -190,6 +190,7 @@ export function RoutesPage({employeeCount, mode = "normal", employees: guestEmpl
     {state.status === "idle" && <EmptyRoutes onOptimize={openSelection} employeeCount={mode === "guest" ? employees.length : employeeCount} />}
     {loading && <LoadingRoutes employeeCount={state.status === "loading" ? state.employeeCount : lastSelection.current.length} />}
     {state.status === "error" && <ErrorRoutes message={friendlyApiError(state.error instanceof ApiError ? state.error.code : undefined)}
+      rateLimited={state.error instanceof ApiError && state.error.code === "GUEST_RATE_LIMITED"}
       onRetry={() => void optimize(mode === "guest" ? lastSelectedEmployees.current : lastSelection.current, lastMode.current, lastOptimizationSettings.current)} />}
     {state.result && <>
       {(loading || state.status === "error") && <p className="section-note result-context">O resultado anterior continua disponível abaixo.</p>}
