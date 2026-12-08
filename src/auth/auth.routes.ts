@@ -1,4 +1,5 @@
-import {Router, type Request, type Response} from "express";
+import {Router, type NextFunction, type Request, type Response} from "express";
+import {isDatabaseUnavailableError} from "../database/database-gate.js";
 import type {AuthService} from "./auth.types.js";
 import {createRequireAuth} from "./auth.middleware.js";
 import {AuthConfigurationError, InvalidGoogleTokenError} from "./google-auth.service.js";
@@ -14,7 +15,7 @@ function sessionCookie(value: string, maxAgeSeconds: number): string {
 
 export function createAuthRouter(service: AuthService): Router {
   const router = Router();
-  router.post("/google", async (request: Request, response: Response) => {
+  router.post("/google", async (request: Request, response: Response, next: NextFunction) => {
     const credential = request.body?.credential;
     if (typeof credential !== "string" || !credential.trim()) {
       return response.status(400).json({error: {code: "INVALID_AUTH_REQUEST", message: "Informe a credencial do Google."}});
@@ -26,6 +27,7 @@ export function createAuthRouter(service: AuthService): Router {
       response.setHeader("Set-Cookie", sessionCookie(cookieValue, maxAge));
       return response.json({user: {id: context.userId, name: context.name, email: context.email, ...(context.avatarUrl ? {avatarUrl: context.avatarUrl} : {})}, organization: {id: context.organizationId, name: context.organizationName}, role: context.role});
     } catch (error) {
+      if (isDatabaseUnavailableError(error)) return next(error);
       if (error instanceof AuthConfigurationError) return response.status(500).json({error: {code: "AUTH_CONFIGURATION", message: "A autenticação não está configurada."}});
       if (error instanceof InvalidGoogleTokenError) return response.status(401).json({error: {code: "INVALID_GOOGLE_TOKEN", message: "Não foi possível validar o login do Google."}});
       console.error("GOOGLE_AUTH_FAILED", {error: error instanceof Error ? error.name : "unknown"});
