@@ -311,3 +311,15 @@ button:focus-visible, a:focus-visible, summary:focus-visible, select:focus-visib
  .auth-note { margin: 12px 0 0; color: var(--muted); font-size: 12px; line-height: 1.5; }
  .user-name { margin-left: 1rem; font-weight: 600; }
  .button-link { margin-left: .75rem; background: transparent; border: 0; color: #1f5f8b; cursor: pointer; font: inherit; }
+
+/* Numbered stop badge for the selected car (RouteMap). */
+.stop-badge-icon { background: transparent; border: 0; }
+.stop-badge {
+  display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%;
+  background: var(--car-color, #1f6feb); color: #fff; font: 700 13px/1 system-ui, sans-serif;
+  border: 2px solid #fff; box-shadow: 0 1px 4px rgb(16 42 67 / .35);
+}
+.stop-badge.rejected { outline: 2px dashed var(--car-color, #1f6feb); outline-offset: 2px; }
+.car-swatch { width: 10px; height: 100%; min-height: 36px; border-radius: 6px; flex: 0 0 auto; }
+.legend-dot.by-car { background: conic-gradient(#0072B2 0 25%, #D55E00 0 50%, #009E73 0 75%, #CC79A7 0); }
+.legend-dot.dashed { background: transparent; border: 2px dashed #4f6b8a; box-sizing: border-box; }

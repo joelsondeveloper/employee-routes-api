@@ -3,6 +3,7 @@ import type {RouteGroup} from "../types/api";
 import {formatDistance, formatDuration} from "../lib/formatters";
 import {friendlyViolation} from "../lib/messages";
 import {StatusBadge} from "./StatusBadge";
+import {carColor} from "../lib/car-colors";
 
 interface RouteCardProps {
   group: RouteGroup;
@@ -13,7 +14,7 @@ interface RouteCardProps {
 export function RouteCard({group, selected, onSelect}: RouteCardProps) {
   return <article className={`group-card ${selected ? "selected" : ""} ${group.status === "REJECTED" ? "rejected" : ""}`}>
     <button className="group-card-header group-select" onClick={onSelect} aria-pressed={selected} aria-controls="route-map" aria-label={`Selecionar carro ${group.groupNumber}`}>
-      <span className="group-title-wrap"><span className="car-icon"><CarFront size={18} /></span>
+      <span className="group-title-wrap"><span className="car-swatch" aria-hidden="true" style={{background: carColor(group.groupNumber)}} /><span className="car-icon"><CarFront size={18} /></span>
         <span><span className="group-title">Carro {group.groupNumber}</span>
           <span className="group-subtitle">{group.employees.length} {group.employees.length === 1 ? "passageiro" : "passageiros"}</span></span>
       </span>

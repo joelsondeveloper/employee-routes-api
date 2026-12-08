@@ -18,7 +18,7 @@ import type {OptimizationRequestConfig} from "../types/api";
 
 /** Must match the backend limits (MAX_EMPLOYEES_PER_RUN and the guest cap). */
 export const MAX_EMPLOYEES_PER_RUN = 100;
-const GUEST_MAX_EMPLOYEES = 12;
+const GUEST_MAX_EMPLOYEES = 30;
 
 function EmptyRoutes({onOptimize, employeeCount}: {onOptimize: () => void; employeeCount?: number}) {
   return <div className="empty-state"><div className="empty-inner">
@@ -81,7 +81,8 @@ function IssuesPanel({result}: {result: OptimizationResponse}) {
 }
 
 function Results({result, manuallyModified, onEdit, onExport}: {result: OptimizationResponse; manuallyModified: boolean; onEdit: () => void; onExport: (kind: "uber" | "json" | "csv" | "text") => void}) {
-  const [selectedNumber, setSelectedNumber] = useState<number | undefined>(result.groups[0]?.groupNumber);
+  // No car selected at first: the map opens on the whole operation.
+  const [selectedNumber, setSelectedNumber] = useState<number | undefined>(undefined);
   const selectedGroup = result.groups.find((group) => group.groupNumber === selectedNumber);
   const routedCount = result.groups.reduce((total, group) => total + group.employees.length, 0);
   const issueEmployees = result.summary.totalEmployees - routedCount;
@@ -107,7 +108,8 @@ function Results({result, manuallyModified, onEdit, onExport}: {result: Optimiza
         </div><MapPinned size={19} /></div>
         <RouteMap groups={result.groups} selectedGroup={selectedGroup} />
         <div className="map-legend"><span className="legend-item"><span className="legend-dot origin" />Empresa</span>
-          <span className="legend-item"><span className="legend-dot" />Funcionário</span>
+          <span className="legend-item"><span className="legend-dot by-car" />Cor = carro</span>
+          <span className="legend-item"><span className="legend-dot dashed" />Requer atenção</span>
           <button className="button button-quiet" onClick={() => setSelectedNumber(undefined)}>Ver todos</button>
         </div>
         <p className="map-disclaimer">A linha indica a sequência das paradas, não o trajeto pelas ruas.</p>

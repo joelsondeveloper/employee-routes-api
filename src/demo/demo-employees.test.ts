@@ -19,3 +19,10 @@ test("demo employees have unique ids and no stacked map markers", () => {
     }
   }
 });
+
+test("demo has 30 fictitious employees with the (81) 99000-00XX phone pattern", () => {
+  assert.equal(DEMO_EMPLOYEES.length, 30);
+  assert.ok(DEMO_EMPLOYEES.every((employee) => /^\(81\) 99000-00\d{2}$/.test(employee.phone)));
+  assert.equal(new Set(DEMO_EMPLOYEES.map((employee) => employee.phone)).size, 30);
+  assert.equal(new Set(DEMO_EMPLOYEES.map((employee) => employee.name)).size, 30);
+});
