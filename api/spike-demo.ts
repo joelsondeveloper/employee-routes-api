@@ -5,6 +5,8 @@ import type {IncomingMessage, ServerResponse} from "node:http";
 import {company} from "../src/company/company.config.js";
 import {optimizeEmployeeRoutes} from "../src/optimization/employee-route-optimization.service.js";
 import {LocationIQRoutingProvider} from "../src/routing/providers/locationiq-routing.provider.js";
+import {ExecutionRoutingProvider} from "../src/routing/execution-routing.provider.js";
+import type {RoutingMatrix, RoutingPoint} from "../src/routing/routing.types.js";
 
 const TOKEN = "2aa5f0cc3609cc80a97025f9";
 const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
@@ -34,6 +36,23 @@ export default async function handler(request: IncomingMessage, response: Server
         await sleep(1100);
       }
       response.end(JSON.stringify(out));
+      return;
+    }
+    if (mode === "matrix") {
+      // Full N x N matrix (origin first), collected from the real block-pair requests.
+      const rows = JSON.parse(url.searchParams.get("e") ?? "[]") as Array<[string, number, number]>;
+      const points: RoutingPoint[] = [{id: "company", ...company.coordinates}, ...rows.map(([id, latitude, longitude]) => ({id, latitude, longitude}))];
+      const seen: RoutingMatrix[] = [];
+      const real = new LocationIQRoutingProvider();
+      const recording = {async getMatrix(p: RoutingPoint[]) { const m = await real.getMatrix(p); seen.push(m); return m; }};
+      await new ExecutionRoutingProvider(recording).prepare(points);
+      const cell = (a: string, b: string) => {
+        for (const m of seen) { const i = m.points.findIndex((x) => x.id === a), j = m.points.findIndex((x) => x.id === b); if (i >= 0 && j >= 0) return m.metrics[i]![j]; }
+        return undefined;
+      };
+      response.end(JSON.stringify({ids: points.map((x) => x.id), calls: seen.length,
+        durations: points.map((a) => points.map((b) => { const c = cell(a.id, b.id); return c === null ? null : c === undefined ? "missing" : Math.round(c.durationSeconds * 10) / 10; })),
+        distances: points.map((a) => points.map((b) => { const c = cell(a.id, b.id); return c === null ? null : c === undefined ? "missing" : Math.round(c.distanceMeters); }))}));
       return;
     }
     if (mode === "optimize") {
