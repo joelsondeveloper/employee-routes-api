@@ -61,6 +61,8 @@ function resultFixture(): OptimizationResponse {
       unroutableEmployees: 1,
       averageOccupancy: 1,
     },
+    estimatedCost: {totalBrl: 321.94, fare: {baseFare: 1.5, perKm: 1.1, perMinute: 0.2, minimumFare: 6.5, perStopFee: 0}},
+    alternative: {profile: "NORMAL", estimatedCostBrl: 364.46, groups: 10, rejectedGroups: 1},
   };
 }
 
@@ -86,7 +88,7 @@ describe("RoutesPage", () => {
     await user.click(screen.getAllByRole("button", {name: "Gerar rotas"})[0]!);
     await user.click(screen.getByRole("checkbox", {name: /Lucas Almeida/}));
     await user.click(screen.getByRole("button", {name: "Gerar rotas para 1"}));
-    await waitFor(() => expect(optimizeGuest).toHaveBeenCalledWith([guestEmployee], {optimizationProfile: "NORMAL"}));
+    await waitFor(() => expect(optimizeGuest).toHaveBeenCalledWith([guestEmployee], {optimizationProfile: "ECONOMIC"}));
   });
   it("shows honest loading feedback and renders accepted, rejected and issue states", async () => {
     let resolveRequest!: (value: OptimizationResponse) => void;
@@ -115,6 +117,9 @@ describe("RoutesPage", () => {
     expect(screen.getByText(/Bruno terá 26 min de desvio/)).toBeInTheDocument();
     expect(screen.getByText("Problemas encontrados")).toBeInTheDocument();
     expect(screen.getByText("Joelson3")).toBeInTheDocument();
+    expect(screen.getByText("Custo estimado: ~R$ 321,94")).toBeInTheDocument();
+    expect(screen.getByText(/Estimativa com a tarifa aproximada do UberX/)).toBeInTheDocument();
+    expect(screen.getByText("Normal custaria ~R$ 364,46 · 10 carros · 1 inválido")).toBeInTheDocument();
   });
 
   it("translates API failures and allows a manual retry", async () => {

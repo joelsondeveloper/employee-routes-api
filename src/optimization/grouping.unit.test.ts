@@ -56,7 +56,7 @@ test("highest score wins even when an earlier group has room", async () => {
 test("Matrix road score is combined with geographical scores", async () => {
   const a=employee("a").employee,b=employee("b").employee;
   const result=await evaluateCandidateForGroup(origin,b,[a],provider(60));
-  assert.deepEqual(result,{...calculateGroupCompatibility(origin,b,[a],calculateRoadCompatibility(30,60).roadScore),routeAvailable:true});
+  assert.deepEqual(result,{...calculateGroupCompatibility(origin,b,[a],calculateRoadCompatibility(30,60).roadScore),routeAvailable:true,bestMaxExtraDurationSeconds:60});
   assert.equal((await evaluateCandidateForGroup(origin,b,[],provider(60))).finalScore,100);
 });
 test("route evaluator enumerates permutations and road selector minimizes worst detour", async () => {

@@ -30,7 +30,7 @@ Agrupar funcionários em carros (até 4 passageiros) que saem da empresa, minimi
 
 ## Evidence on Hand
 
-- Demo: `src/demo/demo-employees.ts` traz 30 pessoas fictícias em locais públicos da Região Metropolitana do Recife. O resultado esperado é 10 carros, 9 aceitos e 1 rejeitado por desvio (Carro 5: 20 min contra limite de 15), travado por `src/demo/demo-expected-result.test.ts`.
+- Demo: `src/demo/demo-employees.ts` traz 30 pessoas fictícias em locais públicos da Região Metropolitana do Recife. Resultado esperado, travado por `src/demo/demo-expected-result.test.ts`: perfil Econômico (padrão), 9 carros, todos aceitos, ~R$ 322; perfil Normal, 10 carros, 9 aceitos e 1 rejeitado por desvio (Carro 5: 20 min contra limite de 15), ~R$ 364.
 - Não há depoimentos, métricas de uso nem logotipo da Florarte no repositório. Não inventar.
 
 ## Product Principles

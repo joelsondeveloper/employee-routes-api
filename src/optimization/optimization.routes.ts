@@ -27,7 +27,19 @@ import type {
   RouteViolationResponse,
 } from "./optimization.http.types.js";
 import { recalculateManualGroups, type ManualRouteGroupInput } from "./manual-route.service.js";
-import { OptimizationConfigurationError, optimizationConfigKey, resolveOptimizationConfig } from "./optimization-behavior.config.js";
+import { OptimizationConfigurationError, type ResolvedOptimizationConfig, isCostProfile, optimizationConfigKey, resolveOptimizationConfig } from "./optimization-behavior.config.js";
+import { carCostModel } from "./employee-route-optimization.service.js";
+import { FARE_CONFIG, roundBrl } from "./cost/fare.config.js";
+import type { CarCostModel } from "./cost/car-cost.service.js";
+
+export function withCostModel(costModel: CarCostModel | undefined): {costModel?: CarCostModel} {
+  return costModel ? {costModel} : {};
+}
+
+/** ECONOMIC recalculations order stops by the same cost as the optimizer. */
+export function recalculationCostModel(resolved: ResolvedOptimizationConfig): CarCostModel | undefined {
+  return isCostProfile(resolved.profile) ? carCostModel(resolved.config) : undefined;
+}
 
 /** Product target (roadmap P0-2): 100 employees per execution, 40 at minimum. */
 export const MAX_EMPLOYEES_PER_RUN = 100;
@@ -39,9 +51,15 @@ export function tooManyEmployees(count: number): HttpErrorResponse | undefined {
   return {error: {code: "TOO_MANY_EMPLOYEES", message: `Selecione no máximo ${MAX_EMPLOYEES_PER_RUN} funcionários por otimização.`}};
 }
 
+function estimatedCostBrl(result: EmployeeRouteOptimizationResult): number {
+  return roundBrl(result.groups.reduce((sum, group) => sum + group.estimatedFareBrl, 0));
+}
+
+/** Counts and estimated costs only: no names, ids or coordinates. */
 export function logOptimization(kind: "optimize" | "recalculate" | "guest-optimize" | "guest-recalculate", employees: number, result: EmployeeRouteOptimizationResult): void {
   console.info("OPTIMIZATION_COMPLETED", {kind, employees, groups: result.groups.length, acceptedGroups: result.summary.acceptableGroups, issues: result.issues.length,
-    externalCalls: result.diagnostics?.externalCalls, durationMs: result.diagnostics?.durationMs, profile: result.optimizationProfile});
+    externalCalls: result.diagnostics?.externalCalls, durationMs: result.diagnostics?.durationMs, profile: result.optimizationProfile,
+    estimatedCostBrl: estimatedCostBrl(result), costComparison: result.costComparison, localSearch: result.diagnostics?.localSearch});
 }
 
 export interface OptimizationRouteDependencies {
@@ -132,6 +150,7 @@ function groupResponse(group: OptimizedEmployeeGroup, origin: RoutingPoint): Rou
     maxExtraDurationSeconds: group.maxExtraDurationSeconds,
     passengerMetrics: passengerMetricsForGroup(group),
     violations: violationsForGroup(group),
+    estimatedFareBrl: group.estimatedFareBrl,
   };
 }
 
@@ -167,9 +186,14 @@ export function responseForResult(result: EmployeeRouteOptimizationResult, emplo
     groups: result.groups.map((group) => groupResponse(group, origin)),
     issues,
     summary: result.summary,
+    estimatedCost: {totalBrl: estimatedCostBrl(result), fare: {...FARE_CONFIG}},
   };
+  if (result.costComparison) {
+    const {profile, estimatedCostBrl: alternativeCost, groups, rejectedGroups} = result.costComparison.alternative;
+    response.alternative = {profile, estimatedCostBrl: alternativeCost, groups, rejectedGroups};
+  }
   if (result.optimizationProfile) response.optimizationProfile = result.optimizationProfile;
-  if (result.diagnostics) response.diagnostics = {...result.diagnostics};
+  if (result.diagnostics) response.diagnostics = {externalCalls: result.diagnostics.externalCalls, durationMs: result.diagnostics.durationMs};
   if (result.appliedOptimizationConfig) response.appliedOptimizationConfig = {
       minimumCompatibilityScore: result.appliedOptimizationConfig.minimumCompatibilityScore,
       maxDirectionDifference: result.appliedOptimizationConfig.maxDirectionDifference,
@@ -177,6 +201,8 @@ export function responseForResult(result: EmployeeRouteOptimizationResult, emplo
       maxDistanceDifferenceKm: result.appliedOptimizationConfig.maxDistanceDifferenceKm,
       maxAverageExtraDurationSeconds: result.appliedOptimizationConfig.roadCompatibility.maxAverageExtraDurationSeconds,
       maxExtraDurationSeconds: result.appliedOptimizationConfig.roadCompatibility.maxExtraDurationSeconds,
+      ...(result.appliedOptimizationConfig.comfortPerDetourMinute === undefined ? {}
+        : {comfortPerDetourMinute: result.appliedOptimizationConfig.comfortPerDetourMinute}),
     };
   return response;
 }
@@ -312,7 +338,8 @@ export function createOptimizationRouter(dependencies: OptimizationRouteDependen
     try {
       const origin: RoutingPoint = {id: "company", ...company.coordinates};
       const selected = employeeIds.map(id => byId.get(id)!);
-      const recalculated = await recalculateManualGroups(origin, selected, inputs, makeProvider(), {budgetMs: OPTIMIZATION_BUDGET_MS});
+      const recalculated = await recalculateManualGroups(origin, selected, inputs, makeProvider(),
+        {budgetMs: OPTIMIZATION_BUDGET_MS, ...withCostModel(recalculationCostModel(resolvedConfig))});
       const result: EmployeeRouteOptimizationResult = {
         groups: recalculated.groups,
         issues: recalculated.issues,

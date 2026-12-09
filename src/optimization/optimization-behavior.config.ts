@@ -2,7 +2,12 @@ import { GROUP_COMPATIBILITY_CONFIG } from "./group-compatibility.config.js";
 import { GROUPING_CONFIG } from "./grouping.config.js";
 import { ROAD_COMPATIBILITY_CONFIG } from "./road-compatibility.config.js";
 
-export type OptimizationProfile = "NORMAL" | "CONSERVATIVE" | "CUSTOM";
+/**
+ * NORMAL, CONSERVATIVE and CUSTOM use the original greedy compatibility
+ * algorithm. ECONOMIC uses the cost optimizer (cost/): greedy start, then a
+ * local search on the estimated fare with the 15-minute detour as a hard rule.
+ */
+export type OptimizationProfile = "NORMAL" | "CONSERVATIVE" | "CUSTOM" | "ECONOMIC";
 
 /** Per-execution grouping tolerances. Weights, capacity and final constraints stay internal. */
 export interface OptimizationBehaviorConfig {
@@ -14,9 +19,16 @@ export interface OptimizationBehaviorConfig {
     maxAverageExtraDurationSeconds: number;
     maxExtraDurationSeconds: number;
   };
+  /**
+   * ECONOMIC only: R$ added per minute of detour of each passenger. 0 = the
+   * cheapest arrangement within the 15-minute rule; higher values trade a
+   * little money for shorter detours. Ignored by the other profiles.
+   */
+  comfortPerDetourMinute?: number;
 }
 
 export interface OptimizationRequestConfig {
+  comfortPerDetourMinute?: unknown;
   minimumCompatibilityScore?: unknown;
   maxDirectionDifference?: unknown;
   maxProximityKm?: unknown;
@@ -59,6 +71,19 @@ export const CONSERVATIVE_OPTIMIZATION_CONFIG: OptimizationBehaviorConfig = Obje
   }),
 });
 
+/** Comfort term of the ECONOMIC profile (R$ per minute of passenger detour). */
+export const DEFAULT_COMFORT_PER_DETOUR_MINUTE = 0.2;
+
+/** ECONOMIC: the greedy start uses the NORMAL tolerances; the comfort term is configurable per request. */
+export const ECONOMIC_OPTIMIZATION_CONFIG: OptimizationBehaviorConfig = Object.freeze({
+  ...NORMAL_OPTIMIZATION_CONFIG,
+  comfortPerDetourMinute: DEFAULT_COMFORT_PER_DETOUR_MINUTE,
+});
+
+export function isCostProfile(profile: OptimizationProfile): boolean {
+  return profile === "ECONOMIC";
+}
+
 const CUSTOM_KEYS = new Set([
   "minimumCompatibilityScore", "maxDirectionDifference", "maxProximityKm", "maxDistanceDifferenceKm",
   "maxAverageExtraDurationMinutes", "maxExtraDurationMinutes",
@@ -73,8 +98,18 @@ function finiteNumber(value: unknown, name: string, min: number, max: number): n
 
 export function resolveOptimizationConfig(profileValue?: unknown, customValue?: unknown): ResolvedOptimizationConfig {
   const profile = profileValue === undefined ? "NORMAL" : profileValue;
-  if (profile !== "NORMAL" && profile !== "CONSERVATIVE" && profile !== "CUSTOM") {
-    throw new OptimizationConfigurationError("optimizationProfile must be NORMAL, CONSERVATIVE or CUSTOM.");
+  if (profile !== "NORMAL" && profile !== "CONSERVATIVE" && profile !== "CUSTOM" && profile !== "ECONOMIC") {
+    throw new OptimizationConfigurationError("optimizationProfile must be NORMAL, CONSERVATIVE, CUSTOM or ECONOMIC.");
+  }
+  if (profile === "ECONOMIC") {
+    if (customValue === undefined) return {profile, config: ECONOMIC_OPTIMIZATION_CONFIG};
+    if (!customValue || typeof customValue !== "object" || Array.isArray(customValue) ||
+        Object.keys(customValue).some((key) => key !== "comfortPerDetourMinute")) {
+      throw new OptimizationConfigurationError("ECONOMIC accepts only comfortPerDetourMinute.");
+    }
+    const comfort = (customValue as OptimizationRequestConfig).comfortPerDetourMinute;
+    return {profile, config: Object.freeze({...ECONOMIC_OPTIMIZATION_CONFIG,
+      comfortPerDetourMinute: comfort === undefined ? DEFAULT_COMFORT_PER_DETOUR_MINUTE : finiteNumber(comfort, "comfortPerDetourMinute", 0, 5)})};
   }
   if (profile === "NORMAL") {
     if (customValue !== undefined) throw new OptimizationConfigurationError("optimizationConfig is only valid with CUSTOM.");
@@ -112,5 +147,6 @@ export function resolveOptimizationConfig(profileValue?: unknown, customValue?: 
 export function optimizationConfigKey(resolved: ResolvedOptimizationConfig): string {
   return JSON.stringify([resolved.profile, resolved.config.minimumCompatibilityScore, resolved.config.maxDirectionDifference,
     resolved.config.maxProximityKm, resolved.config.maxDistanceDifferenceKm,
-    resolved.config.roadCompatibility.maxAverageExtraDurationSeconds, resolved.config.roadCompatibility.maxExtraDurationSeconds]);
+    resolved.config.roadCompatibility.maxAverageExtraDurationSeconds, resolved.config.roadCompatibility.maxExtraDurationSeconds,
+    resolved.config.comfortPerDetourMinute ?? null]);
 }

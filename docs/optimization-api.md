@@ -99,6 +99,14 @@ Each execution can select one of the following profiles. Omitting `optimizationP
 }
 ```
 
+`ECONOMIC` (Econômico, in test; the screens preselect it) uses a different algorithm: the greedy grouping is only the starting point, with the 15-minute detour as a hard rule while cars are formed; a deterministic local search (relocate, swap, merge; fixed seed and iteration count, 2 s safety cap) then minimizes the estimated Uber fare plus a comfort term, and each car's stop order is chosen by the same cost. It accepts an optional `optimizationConfig` with only `comfortPerDetourMinute` (R$ per minute of each passenger's detour, 0 to 5, default 0.20). `NORMAL`, `CONSERVATIVE` and `CUSTOM` are unchanged.
+
+```json
+{"employeeIds":["employee-1"],"optimizationProfile":"ECONOMIC","optimizationConfig":{"comfortPerDetourMinute":0.2}}
+```
+
+Every response adds `estimatedCost` (`totalBrl` plus the fare table from `src/optimization/cost/fare.config.ts`) and `estimatedFareBrl` per group: an estimate, not a quote. Full optimizations also add `alternative`, the other algorithm computed on the same matrix with no extra routing request (`ECONOMIC` reports what `NORMAL` would cost; every other profile reports `ECONOMIC`): `{"profile":"NORMAL","estimatedCostBrl":364.46,"groups":10,"rejectedGroups":1}`. Manual recalculation with `ECONOMIC` orders stops by the same cost. The `OPTIMIZATION_COMPLETED` log carries both estimated costs (`costComparison`) and the local-search timing, with counts only and no personal data.
+
 The response includes `optimizationProfile` and `appliedOptimizationConfig` (road limits are returned in seconds) so clients can display the exact server-resolved configuration. Weights, maximum capacity and the final 15-minute hard constraint remain internal and unchanged.
 
 Custom ranges are: score `0–100`, direction `10–180°`, proximity `1–30 km`, distance difference `1–50 km`, average road detour `5–60 min`, and maximum road detour `5–90 min`. The maximum road detour cannot be below the average limit. Preset requests must not include custom values.

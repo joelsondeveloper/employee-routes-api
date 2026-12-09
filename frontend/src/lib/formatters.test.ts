@@ -1,5 +1,5 @@
 import {describe, expect, it} from "vitest";
-import {formatDistance, formatDuration, formatElapsed, formatExtraDuration, formatMinutes} from "./formatters";
+import {formatBrl, formatDistance, formatDuration, formatElapsed, formatExtraDuration, formatMinutes} from "./formatters";
 
 describe("route formatters", () => {
   it("formats backend seconds and meters for operators", () => {
@@ -19,5 +19,12 @@ describe("formatMinutes", () => {
     expect(formatMinutes(1218)).toBe("20 min");
     expect(formatMinutes(642)).toBe("11 min");
     expect(formatMinutes(3900)).toBe("1 h 05 min");
+  });
+});
+
+describe("formatBrl", () => {
+  it("formats reais with centavos", () => {
+    expect(formatBrl(321.94)).toBe("R$\u00a0321,94");
+    expect(formatBrl(1060.7)).toBe("R$\u00a01.060,70");
   });
 });

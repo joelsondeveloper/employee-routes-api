@@ -12,6 +12,6 @@ export interface GroupCompatibilityScore {
   finalScore: number;
 }
 export type CandidateCompatibilityScore = GroupCompatibilityScore & (
-  | { routeAvailable: true }
+  | { routeAvailable: true; /** Smallest worst-passenger detour over all visit orders. */ bestMaxExtraDurationSeconds: number }
   | { routeAvailable: false; unavailableRelations: import("../routing/routing.errors.js").UnavailableRoute[] }
 );
