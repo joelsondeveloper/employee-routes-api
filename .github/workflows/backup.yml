@@ -1,0 +1,78 @@
+name: Backup
+
+# Daily encrypted backup of the employee_routes schema (P0-4b).
+# Runbook: docs/RUNBOOK-backup.md
+on:
+  schedule:
+    - cron: "17 6 * * *" # 03:17 in Brasília
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: backup
+  cancel-in-progress: false
+
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    services:
+      restore-db:
+        image: postgres:17
+        env:
+          POSTGRES_PASSWORD: restore
+          POSTGRES_DB: restore_check
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check secrets exist
+        env:
+          BACKUP_DATABASE_URL: ${{ secrets.BACKUP_DATABASE_URL }}
+          DATABASE_CA_CERT: ${{ secrets.DATABASE_CA_CERT }}
+          BACKUP_PASSPHRASE: ${{ secrets.BACKUP_PASSPHRASE }}
+        run: |
+          missing=0
+          for name in BACKUP_DATABASE_URL DATABASE_CA_CERT BACKUP_PASSPHRASE; do
+            if [ -z "${!name}" ]; then echo "::error::Missing secret $name (see docs/RUNBOOK-backup.md)"; missing=1; fi
+          done
+          exit $missing
+
+      - name: Install PostgreSQL 17 client
+        run: |
+          sudo apt-get install -y postgresql-common
+          sudo /usr/share/postgresql-common/pgdg/apt.postgresql.org.sh -y
+          sudo apt-get install -y postgresql-client-17
+          echo "/usr/lib/postgresql/17/bin" >> "$GITHUB_PATH"
+
+      - name: Dump and encrypt
+        env:
+          BACKUP_DATABASE_URL: ${{ secrets.BACKUP_DATABASE_URL }}
+          DATABASE_CA_CERT: ${{ secrets.DATABASE_CA_CERT }}
+          BACKUP_PASSPHRASE: ${{ secrets.BACKUP_PASSPHRASE }}
+          OUT_DIR: backup-out
+        run: scripts/backup/backup.sh
+
+      - name: Restore check (throwaway database)
+        env:
+          BACKUP_PASSPHRASE: ${{ secrets.BACKUP_PASSPHRASE }}
+          RESTORE_DATABASE_URL: postgresql://postgres:restore@localhost:5432/restore_check
+        run: scripts/backup/restore-check.sh backup-out/*.dump.gpg
+
+      - name: Upload encrypted backup
+        uses: actions/upload-artifact@v4
+        with:
+          name: employee-routes-backup-${{ github.run_id }}
+          path: |
+            backup-out/*.dump.gpg
+            backup-out/*.sha256
+          retention-days: 30
+          if-no-files-found: error
