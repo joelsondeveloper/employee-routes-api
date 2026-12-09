@@ -1,0 +1,2350 @@
+{
+ "fareModel": {
+  "baseFare": 1.5,
+  "perKm": 1.1,
+  "perMinute": 0.2,
+  "minimumFare": 6.5,
+  "perStopFee": 0
+ },
+ "rows": [
+  {
+   "instance": "demo-12-amostra1",
+   "n": 12,
+   "method": "atual (Normal)",
+   "metrics": {
+    "cars": 5,
+    "fare": 153.99493333333336,
+    "km": 109.436,
+    "carMinutes": 130.57666666666668,
+    "maxDetourMin": 10.745000000000001,
+    "meanDetourMin": 2.693055555555555,
+    "alone": 2,
+    "invalidCars": 0,
+    "occupancy": 2.4
+   },
+   "cpuMs": 5.064953000000003
+  },
+  {
+   "instance": "demo-12-amostra1",
+   "n": 12,
+   "method": "atual (Conservador)",
+   "metrics": {
+    "cars": 5,
+    "fare": 153.99493333333336,
+    "km": 109.436,
+    "carMinutes": 130.57666666666668,
+    "maxDetourMin": 10.745000000000001,
+    "meanDetourMin": 2.693055555555555,
+    "alone": 2,
+    "invalidCars": 0,
+    "occupancy": 2.4
+   },
+   "cpuMs": 4.037224000000009
+  },
+  {
+   "instance": "demo-12-amostra1",
+   "n": 12,
+   "method": "atual (Normal) + melhor ordem",
+   "metrics": {
+    "cars": 5,
+    "fare": 153.99493333333336,
+    "km": 109.436,
+    "carMinutes": 130.57666666666668,
+    "maxDetourMin": 10.745000000000001,
+    "meanDetourMin": 2.693055555555555,
+    "alone": 2,
+    "invalidCars": 0,
+    "occupancy": 2.4
+   }
+  },
+  {
+   "instance": "demo-12-amostra1",
+   "n": 12,
+   "method": "atual (Normal), rejeitados divididos",
+   "metrics": {
+    "cars": 5,
+    "fare": 153.99493333333336,
+    "km": 109.436,
+    "carMinutes": 130.57666666666668,
+    "maxDetourMin": 10.745000000000001,
+    "meanDetourMin": 2.693055555555555,
+    "alone": 2,
+    "invalidCars": 0,
+    "occupancy": 2.4
+   }
+  },
+  {
+   "instance": "demo-12-amostra1",
+   "n": 12,
+   "method": "busca local simples (a partir do atual)",
+   "metrics": {
+    "cars": 5,
+    "fare": 143.90933333333334,
+    "km": 102.06,
+    "carMinutes": 120.71666666666667,
+    "maxDetourMin": 8.455000000000004,
+    "meanDetourMin": 2.3091666666666675,
+    "alone": 2,
+    "invalidCars": 0,
+    "occupancy": 2.4
+   },
+   "cpuMs": 10.677796999999998
+  },
+  {
+   "instance": "demo-12-amostra1",
+   "n": 12,
+   "method": "busca local iterada (100 it.)",
+   "metrics": {
+    "cars": 4,
+    "fare": 143.03463333333335,
+    "km": 103.013,
+    "carMinutes": 118.60166666666667,
+    "maxDetourMin": 8.455000000000004,
+    "meanDetourMin": 2.8363888888888895,
+    "alone": 1,
+    "invalidCars": 0,
+    "occupancy": 3
+   },
+   "cpuMs": 31.4724425,
+   "extra": {
+    "evaluations": 633
+   }
+  },
+  {
+   "instance": "demo-12-amostra1",
+   "n": 12,
+   "method": "busca local, perfil conforto (R$ 0,50/min de desvio)",
+   "metrics": {
+    "cars": 5,
+    "fare": 144.4363666666667,
+    "km": 102.487,
+    "carMinutes": 121.00333333333334,
+    "maxDetourMin": 8.455000000000004,
+    "meanDetourMin": 2.119583333333334,
+    "alone": 2,
+    "invalidCars": 0,
+    "occupancy": 2.4
+   }
+  },
+  {
+   "instance": "demo-12-amostra1",
+   "n": 12,
+   "method": "ótimo exato (DP)",
+   "metrics": {
+    "cars": 4,
+    "fare": 143.03463333333335,
+    "km": 103.013,
+    "carMinutes": 118.60166666666667,
+    "maxDetourMin": 8.455000000000004,
+    "meanDetourMin": 2.8363888888888895,
+    "alone": 1,
+    "invalidCars": 0,
+    "occupancy": 3
+   },
+   "cpuMs": 58.80290400000001
+  },
+  {
+   "instance": "demo-12-amostra2",
+   "n": 12,
+   "method": "atual (Normal)",
+   "metrics": {
+    "cars": 4,
+    "fare": 150.69613333333334,
+    "km": 109.048,
+    "carMinutes": 123.71666666666667,
+    "maxDetourMin": 13.619999999999997,
+    "meanDetourMin": 4.391388888888887,
+    "alone": 1,
+    "invalidCars": 0,
+    "occupancy": 3
+   },
+   "cpuMs": 2.771601999999973
+  },
+  {
+   "instance": "demo-12-amostra2",
+   "n": 12,
+   "method": "atual (Conservador)",
+   "metrics": {
+    "cars": 5,
+    "fare": 166.3738666666667,
+    "km": 119.192,
+    "carMinutes": 138.81333333333336,
+    "maxDetourMin": 7.8383333333333365,
+    "meanDetourMin": 2.5891666666666664,
+    "alone": 1,
+    "invalidCars": 0,
+    "occupancy": 2.4
+   },
+   "cpuMs": 2.668337000000008
+  },
+  {
+   "instance": "demo-12-amostra2",
+   "n": 12,
+   "method": "atual (Normal) + melhor ordem",
+   "metrics": {
+    "cars": 4,
+    "fare": 150.68866666666668,
+    "km": 108.9,
+    "carMinutes": 124.49333333333333,
+    "maxDetourMin": 13.619999999999997,
+    "meanDetourMin": 4.652222222222221,
+    "alone": 1,
+    "invalidCars": 0,
+    "occupancy": 3
+   }
+  },
+  {
+   "instance": "demo-12-amostra2",
+   "n": 12,
+   "method": "atual (Normal), rejeitados divididos",
+   "metrics": {
+    "cars": 4,
+    "fare": 150.69613333333334,
+    "km": 109.048,
+    "carMinutes": 123.71666666666667,
+    "maxDetourMin": 13.619999999999997,
+    "meanDetourMin": 4.391388888888887,
+    "alone": 1,
+    "invalidCars": 0,
+    "occupancy": 3
+   }
+  },
+  {
+   "instance": "demo-12-amostra2",
+   "n": 12,
+   "method": "busca local simples (a partir do atual)",
+   "metrics": {
+    "cars": 4,
+    "fare": 137.07139999999998,
+    "km": 97.924,
+    "carMinutes": 116.77500000000002,
+    "maxDetourMin": 10.483333333333333,
+    "meanDetourMin": 3.0669444444444447,
+    "alone": 0,
+    "invalidCars": 0,
+    "occupancy": 3
+   },
+   "cpuMs": 4.479660000000081
+  },
+  {
+   "instance": "demo-12-amostra2",
+   "n": 12,
+   "method": "busca local iterada (100 it.)",
+   "metrics": {
+    "cars": 4,
+    "fare": 137.07139999999998,
+    "km": 97.924,
+    "carMinutes": 116.77500000000002,
+    "maxDetourMin": 10.483333333333333,
+    "meanDetourMin": 3.0669444444444447,
+    "alone": 0,
+    "invalidCars": 0,
+    "occupancy": 3
+   },
+   "cpuMs": 25.87934899999999,
+   "extra": {
+    "evaluations": 348
+   }
+  },
+  {
+   "instance": "demo-12-amostra2",
+   "n": 12,
+   "method": "busca local, perfil conforto (R$ 0,50/min de desvio)",
+   "metrics": {
+    "cars": 4,
+    "fare": 137.07886666666667,
+    "km": 98.072,
+    "carMinutes": 115.99833333333335,
+    "maxDetourMin": 10.483333333333333,
+    "meanDetourMin": 2.8061111111111114,
+    "alone": 0,
+    "invalidCars": 0,
+    "occupancy": 3
+   }
+  },
+  {
+   "instance": "demo-12-amostra2",
+   "n": 12,
+   "method": "ótimo exato (DP)",
+   "metrics": {
+    "cars": 4,
+    "fare": 137.07139999999998,
+    "km": 97.924,
+    "carMinutes": 116.775,
+    "maxDetourMin": 10.483333333333333,
+    "meanDetourMin": 3.0669444444444447,
+    "alone": 0,
+    "invalidCars": 0,
+    "occupancy": 3
+   },
+   "cpuMs": 66.92483400000003
+  },
+  {
+   "instance": "demo-12-amostra3",
+   "n": 12,
+   "method": "atual (Normal)",
+   "metrics": {
+    "cars": 4,
+    "fare": 136.9039666666667,
+    "km": 96.783,
+    "carMinutes": 122.21333333333332,
+    "maxDetourMin": 17.836666666666666,
+    "meanDetourMin": 4.02361111111111,
+    "alone": 0,
+    "invalidCars": 1,
+    "occupancy": 3
+   },
+   "cpuMs": 1.3147649999999658
+  },
+  {
+   "instance": "demo-12-amostra3",
+   "n": 12,
+   "method": "atual (Conservador)",
+   "metrics": {
+    "cars": 5,
+    "fare": 145.4215,
+    "km": 102.265,
+    "carMinutes": 127.15,
+    "maxDetourMin": 7.691666666666663,
+    "meanDetourMin": 2.5372222222222214,
+    "alone": 2,
+    "invalidCars": 0,
+    "occupancy": 2.4
+   },
+   "cpuMs": 1.281135000000063
+  },
+  {
+   "instance": "demo-12-amostra3",
+   "n": 12,
+   "method": "atual (Normal) + melhor ordem",
+   "metrics": {
+    "cars": 4,
+    "fare": 135.2574666666667,
+    "km": 95.188,
+    "carMinutes": 122.75333333333332,
+    "maxDetourMin": 17.836666666666666,
+    "meanDetourMin": 4.078194444444444,
+    "alone": 0,
+    "invalidCars": 1,
+    "occupancy": 3
+   }
+  },
+  {
+   "instance": "demo-12-amostra3",
+   "n": 12,
+   "method": "atual (Normal), rejeitados divididos",
+   "metrics": {
+    "cars": 5,
+    "fare": 145.42150000000004,
+    "km": 102.265,
+    "carMinutes": 127.15,
+    "maxDetourMin": 7.691666666666663,
+    "meanDetourMin": 2.5372222222222214,
+    "alone": 2,
+    "invalidCars": 0,
+    "occupancy": 2.4
+   }
+  },
+  {
+   "instance": "demo-12-amostra3",
+   "n": 12,
+   "method": "busca local simples (a partir do atual)",
+   "metrics": {
+    "cars": 4,
+    "fare": 114.41646666666666,
+    "km": 79.488,
+    "carMinutes": 104.89833333333333,
+    "maxDetourMin": 5.154999999999999,
+    "meanDetourMin": 2.2587499999999996,
+    "alone": 0,
+    "invalidCars": 0,
+    "occupancy": 3
+   },
+   "cpuMs": 2.083458000000064
+  },
+  {
+   "instance": "demo-12-amostra3",
+   "n": 12,
+   "method": "busca local iterada (100 it.)",
+   "metrics": {
+    "cars": 4,
+    "fare": 114.41646666666666,
+    "km": 79.488,
+    "carMinutes": 104.89833333333333,
+    "maxDetourMin": 5.154999999999999,
+    "meanDetourMin": 2.2587499999999996,
+    "alone": 0,
+    "invalidCars": 0,
+    "occupancy": 3
+   },
+   "cpuMs": 31.80818149999999,
+   "extra": {
+    "evaluations": 590
+   }
+  },
+  {
+   "instance": "demo-12-amostra3",
+   "n": 12,
+   "method": "busca local, perfil conforto (R$ 0,50/min de desvio)",
+   "metrics": {
+    "cars": 4,
+    "fare": 114.58093333333335,
+    "km": 79.636,
+    "carMinutes": 104.90666666666667,
+    "maxDetourMin": 5.05333333333333,
+    "meanDetourMin": 2.19,
+    "alone": 0,
+    "invalidCars": 0,
+    "occupancy": 3
+   }
+  },
+  {
+   "instance": "demo-12-amostra3",
+   "n": 12,
+   "method": "ótimo exato (DP)",
+   "metrics": {
+    "cars": 4,
+    "fare": 114.41646666666666,
+    "km": 79.488,
+    "carMinutes": 104.89833333333333,
+    "maxDetourMin": 5.154999999999999,
+    "meanDetourMin": 2.2587499999999996,
+    "alone": 0,
+    "invalidCars": 0,
+    "occupancy": 3
+   },
+   "cpuMs": 75.29015900000002
+  },
+  {
+   "instance": "demo-12-amostra4",
+   "n": 12,
+   "method": "atual (Normal)",
+   "metrics": {
+    "cars": 4,
+    "fare": 137.02643333333333,
+    "km": 98.301,
+    "carMinutes": 114.47666666666667,
+    "maxDetourMin": 10.370000000000005,
+    "meanDetourMin": 3.927083333333334,
+    "alone": 0,
+    "invalidCars": 0,
+    "occupancy": 3
+   },
+   "cpuMs": 1.771113000000014
+  },
+  {
+   "instance": "demo-12-amostra4",
+   "n": 12,
+   "method": "atual (Conservador)",
+   "metrics": {
+    "cars": 4,
+    "fare": 137.02643333333333,
+    "km": 98.301,
+    "carMinutes": 114.47666666666667,
+    "maxDetourMin": 10.370000000000005,
+    "meanDetourMin": 3.927083333333334,
+    "alone": 0,
+    "invalidCars": 0,
+    "occupancy": 3
+   },
+   "cpuMs": 1.3097099999999955
+  },
+  {
+   "instance": "demo-12-amostra4",
+   "n": 12,
+   "method": "atual (Normal) + melhor ordem",
+   "metrics": {
+    "cars": 4,
+    "fare": 137.02643333333333,
+    "km": 98.301,
+    "carMinutes": 114.47666666666667,
+    "maxDetourMin": 10.370000000000005,
+    "meanDetourMin": 3.927083333333334,
+    "alone": 0,
+    "invalidCars": 0,
+    "occupancy": 3
+   }
+  },
+  {
+   "instance": "demo-12-amostra4",
+   "n": 12,
+   "method": "atual (Normal), rejeitados divididos",
+   "metrics": {
+    "cars": 4,
+    "fare": 137.02643333333333,
+    "km": 98.301,
+    "carMinutes": 114.47666666666667,
+    "maxDetourMin": 10.370000000000005,
+    "meanDetourMin": 3.927083333333334,
+    "alone": 0,
+    "invalidCars": 0,
+    "occupancy": 3
+   }
+  },
+  {
+   "instance": "demo-12-amostra4",
+   "n": 12,
+   "method": "busca local simples (a partir do atual)",
+   "metrics": {
+    "cars": 4,
+    "fare": 127.95980000000002,
+    "km": 90.878,
+    "carMinutes": 109.97,
+    "maxDetourMin": 12.528333333333334,
+    "meanDetourMin": 3.879722222222222,
+    "alone": 0,
+    "invalidCars": 0,
+    "occupancy": 3
+   },
+   "cpuMs": 3.7965520000000197
+  },
+  {
+   "instance": "demo-12-amostra4",
+   "n": 12,
+   "method": "busca local iterada (100 it.)",
+   "metrics": {
+    "cars": 4,
+    "fare": 127.9598,
+    "km": 90.878,
+    "carMinutes": 109.97000000000001,
+    "maxDetourMin": 14.776666666666669,
+    "meanDetourMin": 4.254444444444444,
+    "alone": 0,
+    "invalidCars": 0,
+    "occupancy": 3
+   },
+   "cpuMs": 27.45903450000003,
+   "extra": {
+    "evaluations": 652
+   }
+  },
+  {
+   "instance": "demo-12-amostra4",
+   "n": 12,
+   "method": "busca local, perfil conforto (R$ 0,50/min de desvio)",
+   "metrics": {
+    "cars": 5,
+    "fare": 135.467,
+    "km": 95.51,
+    "carMinutes": 114.53,
+    "maxDetourMin": 13.518333333333333,
+    "meanDetourMin": 2.1151388888888887,
+    "alone": 0,
+    "invalidCars": 0,
+    "occupancy": 2.4
+   }
+  },
+  {
+   "instance": "demo-12-amostra4",
+   "n": 12,
+   "method": "ótimo exato (DP)",
+   "metrics": {
+    "cars": 4,
+    "fare": 127.95980000000002,
+    "km": 90.878,
+    "carMinutes": 109.97,
+    "maxDetourMin": 14.776666666666669,
+    "meanDetourMin": 4.254444444444444,
+    "alone": 0,
+    "invalidCars": 0,
+    "occupancy": 3
+   },
+   "cpuMs": 98.14137699999992
+  },
+  {
+   "instance": "demo-12-amostra5",
+   "n": 12,
+   "method": "atual (Normal)",
+   "metrics": {
+    "cars": 4,
+    "fare": 159.61533333333335,
+    "km": 116.28,
+    "carMinutes": 128.5366666666667,
+    "maxDetourMin": 17.39,
+    "meanDetourMin": 4.960277777777778,
+    "alone": 0,
+    "invalidCars": 2,
+    "occupancy": 3
+   },
+   "cpuMs": 2.159456999999975
+  },
+  {
+   "instance": "demo-12-amostra5",
+   "n": 12,
+   "method": "atual (Conservador)",
+   "metrics": {
+    "cars": 5,
+    "fare": 164.1126,
+    "km": 117.836,
+    "carMinutes": 134.965,
+    "maxDetourMin": 10.326666666666657,
+    "meanDetourMin": 3.3261111111111106,
+    "alone": 1,
+    "invalidCars": 0,
+    "occupancy": 2.4
+   },
+   "cpuMs": 2.8422319999999672
+  },
+  {
+   "instance": "demo-12-amostra5",
+   "n": 12,
+   "method": "atual (Normal) + melhor ordem",
+   "metrics": {
+    "cars": 4,
+    "fare": 158.41693333333336,
+    "km": 114.946,
+    "carMinutes": 129.88166666666666,
+    "maxDetourMin": 18.293333333333337,
+    "meanDetourMin": 4.945694444444444,
+    "alone": 0,
+    "invalidCars": 2,
+    "occupancy": 3
+   }
+  },
+  {
+   "instance": "demo-12-amostra5",
+   "n": 12,
+   "method": "atual (Normal), rejeitados divididos",
+   "metrics": {
+    "cars": 6,
+    "fare": 166.88613333333336,
+    "km": 118.618,
+    "carMinutes": 137.03166666666667,
+    "maxDetourMin": 4.434999999999999,
+    "meanDetourMin": 1.1031944444444444,
+    "alone": 1,
+    "invalidCars": 0,
+    "occupancy": 2
+   }
+  },
+  {
+   "instance": "demo-12-amostra5",
+   "n": 12,
+   "method": "busca local simples (a partir do atual)",
+   "metrics": {
+    "cars": 4,
+    "fare": 157.70053333333334,
+    "km": 115.122,
+    "carMinutes": 125.33166666666668,
+    "maxDetourMin": 14.673333333333336,
+    "meanDetourMin": 3.8787500000000006,
+    "alone": 0,
+    "invalidCars": 0,
+    "occupancy": 3
+   },
+   "cpuMs": 2.6913640000000214
+  },
+  {
+   "instance": "demo-12-amostra5",
+   "n": 12,
+   "method": "busca local iterada (100 it.)",
+   "metrics": {
+    "cars": 5,
+    "fare": 153.4063,
+    "km": 109.433,
+    "carMinutes": 127.65,
+    "maxDetourMin": 5.055000000000003,
+    "meanDetourMin": 1.6706944444444458,
+    "alone": 1,
+    "invalidCars": 0,
+    "occupancy": 2.4
+   },
+   "cpuMs": 28.814224999999965,
+   "extra": {
+    "evaluations": 524
+   }
+  },
+  {
+   "instance": "demo-12-amostra5",
+   "n": 12,
+   "method": "busca local, perfil conforto (R$ 0,50/min de desvio)",
+   "metrics": {
+    "cars": 5,
+    "fare": 153.4063,
+    "km": 109.433,
+    "carMinutes": 127.65,
+    "maxDetourMin": 5.055000000000003,
+    "meanDetourMin": 1.6706944444444458,
+    "alone": 1,
+    "invalidCars": 0,
+    "occupancy": 2.4
+   }
+  },
+  {
+   "instance": "demo-12-amostra5",
+   "n": 12,
+   "method": "ótimo exato (DP)",
+   "metrics": {
+    "cars": 5,
+    "fare": 153.4063,
+    "km": 109.433,
+    "carMinutes": 127.65,
+    "maxDetourMin": 5.055000000000003,
+    "meanDetourMin": 1.6706944444444458,
+    "alone": 1,
+    "invalidCars": 0,
+    "occupancy": 2.4
+   },
+   "cpuMs": 72.72876900000006
+  },
+  {
+   "instance": "aglomerado-12",
+   "n": 12,
+   "method": "atual (Normal)",
+   "metrics": {
+    "cars": 5,
+    "fare": 135.36158338596786,
+    "km": 85.3087742371871,
+    "carMinutes": 170.10965862531026,
+    "maxDetourMin": 25.83724321563858,
+    "meanDetourMin": 6.949111458440381,
+    "alone": 2,
+    "invalidCars": 2,
+    "occupancy": 2.4
+   },
+   "cpuMs": 3.09417899999994
+  },
+  {
+   "instance": "aglomerado-12",
+   "n": 12,
+   "method": "atual (Conservador)",
+   "metrics": {
+    "cars": 6,
+    "fare": 136.81496902015806,
+    "km": 84.98918896233165,
+    "carMinutes": 171.63430580796611,
+    "maxDetourMin": 13.023964468704712,
+    "meanDetourMin": 4.647028762390876,
+    "alone": 2,
+    "invalidCars": 0,
+    "occupancy": 2
+   },
+   "cpuMs": 4.2172689999999875
+  },
+  {
+   "instance": "aglomerado-12",
+   "n": 12,
+   "method": "atual (Normal) + melhor ordem",
+   "metrics": {
+    "cars": 5,
+    "fare": 135.36158338596786,
+    "km": 85.3087742371871,
+    "carMinutes": 170.10965862531026,
+    "maxDetourMin": 25.83724321563858,
+    "meanDetourMin": 6.949111458440381,
+    "alone": 2,
+    "invalidCars": 2,
+    "occupancy": 2.4
+   }
+  },
+  {
+   "instance": "aglomerado-12",
+   "n": 12,
+   "method": "atual (Normal), rejeitados divididos",
+   "metrics": {
+    "cars": 7,
+    "fare": 153.90985928331756,
+    "km": 97.10441204167188,
+    "carMinutes": 182.0550784092255,
+    "maxDetourMin": 13.023964468704712,
+    "meanDetourMin": 3.0170897610154666,
+    "alone": 4,
+    "invalidCars": 0,
+    "occupancy": 1.7142857142857142
+   }
+  },
+  {
+   "instance": "aglomerado-12",
+   "n": 12,
+   "method": "busca local simples (a partir do atual)",
+   "metrics": {
+    "cars": 5,
+    "fare": 127.74836971280908,
+    "km": 80.41418534532166,
+    "carMinutes": 158.9638291647762,
+    "maxDetourMin": 13.023964468704712,
+    "meanDetourMin": 4.266633426673493,
+    "alone": 1,
+    "invalidCars": 0,
+    "occupancy": 2.4
+   },
+   "cpuMs": 6.4766769999998814
+  },
+  {
+   "instance": "aglomerado-12",
+   "n": 12,
+   "method": "busca local iterada (100 it.)",
+   "metrics": {
+    "cars": 5,
+    "fare": 127.74836971280908,
+    "km": 80.41418534532166,
+    "carMinutes": 158.9638291647762,
+    "maxDetourMin": 13.023964468704712,
+    "meanDetourMin": 4.266633426673493,
+    "alone": 1,
+    "invalidCars": 0,
+    "occupancy": 2.4
+   },
+   "cpuMs": 36.95257450000008,
+   "extra": {
+    "evaluations": 467
+   }
+  },
+  {
+   "instance": "aglomerado-12",
+   "n": 12,
+   "method": "busca local, perfil conforto (R$ 0,50/min de desvio)",
+   "metrics": {
+    "cars": 6,
+    "fare": 131.57159516119714,
+    "km": 82.05081359474006,
+    "carMinutes": 161.5785010349154,
+    "maxDetourMin": 11.939663348143965,
+    "meanDetourMin": 2.8353870426121914,
+    "alone": 2,
+    "invalidCars": 0,
+    "occupancy": 2
+   }
+  },
+  {
+   "instance": "aglomerado-12",
+   "n": 12,
+   "method": "ótimo exato (DP)",
+   "metrics": {
+    "cars": 5,
+    "fare": 127.74836971280908,
+    "km": 80.41418534532167,
+    "carMinutes": 158.9638291647762,
+    "maxDetourMin": 13.023964468704712,
+    "meanDetourMin": 4.266633426673493,
+    "alone": 1,
+    "invalidCars": 0,
+    "occupancy": 2.4
+   },
+   "cpuMs": 84.209161
+  },
+  {
+   "instance": "espalhado-12",
+   "n": 12,
+   "method": "atual (Normal)",
+   "metrics": {
+    "cars": 5,
+    "fare": 180.24612389576228,
+    "km": 116.48804779148952,
+    "carMinutes": 223.04635662561893,
+    "maxDetourMin": 15.494943497450857,
+    "meanDetourMin": 6.025516796805955,
+    "alone": 1,
+    "invalidCars": 1,
+    "occupancy": 2.4
+   },
+   "cpuMs": 3.6885000000002037
+  },
+  {
+   "instance": "espalhado-12",
+   "n": 12,
+   "method": "atual (Conservador)",
+   "metrics": {
+    "cars": 5,
+    "fare": 168.0343612788958,
+    "km": 107.6119558486958,
+    "carMinutes": 210.8060492266519,
+    "maxDetourMin": 14.855549297468455,
+    "meanDetourMin": 5.539327026296506,
+    "alone": 0,
+    "invalidCars": 0,
+    "occupancy": 2.4
+   },
+   "cpuMs": 4.63667200000009
+  },
+  {
+   "instance": "espalhado-12",
+   "n": 12,
+   "method": "atual (Normal) + melhor ordem",
+   "metrics": {
+    "cars": 5,
+    "fare": 180.24612389576228,
+    "km": 116.48804779148952,
+    "carMinutes": 223.04635662561893,
+    "maxDetourMin": 15.494943497450857,
+    "meanDetourMin": 6.025516796805955,
+    "alone": 1,
+    "invalidCars": 1,
+    "occupancy": 2.4
+   }
+  },
+  {
+   "instance": "espalhado-12",
+   "n": 12,
+   "method": "atual (Normal), rejeitados divididos",
+   "metrics": {
+    "cars": 6,
+    "fare": 188.0504454534688,
+    "km": 120.95142159706313,
+    "carMinutes": 230.0194084834967,
+    "maxDetourMin": 14.855549297468455,
+    "meanDetourMin": 4.4458925363269115,
+    "alone": 2,
+    "invalidCars": 0,
+    "occupancy": 2
+   }
+  },
+  {
+   "instance": "espalhado-12",
+   "n": 12,
+   "method": "busca local simples (a partir do atual)",
+   "metrics": {
+    "cars": 5,
+    "fare": 164.81958990029364,
+    "km": 105.63354436952478,
+    "carMinutes": 205.61345546908177,
+    "maxDetourMin": 14.855549297468455,
+    "meanDetourMin": 5.463706863607674,
+    "alone": 1,
+    "invalidCars": 0,
+    "occupancy": 2.4
+   },
+   "cpuMs": 1.475828999999976
+  },
+  {
+   "instance": "espalhado-12",
+   "n": 12,
+   "method": "busca local iterada (100 it.)",
+   "metrics": {
+    "cars": 5,
+    "fare": 164.8195899002936,
+    "km": 105.63354436952478,
+    "carMinutes": 205.61345546908177,
+    "maxDetourMin": 14.855549297468455,
+    "meanDetourMin": 5.463706863607674,
+    "alone": 1,
+    "invalidCars": 0,
+    "occupancy": 2.4
+   },
+   "cpuMs": 37.992931,
+   "extra": {
+    "evaluations": 332
+   }
+  },
+  {
+   "instance": "espalhado-12",
+   "n": 12,
+   "method": "busca local, perfil conforto (R$ 0,50/min de desvio)",
+   "metrics": {
+    "cars": 6,
+    "fare": 170.8170314114087,
+    "km": 108.45255676442366,
+    "carMinutes": 212.59609485271332,
+    "maxDetourMin": 13.945818056641626,
+    "meanDetourMin": 4.203512486235057,
+    "alone": 2,
+    "invalidCars": 0,
+    "occupancy": 2
+   }
+  },
+  {
+   "instance": "espalhado-12",
+   "n": 12,
+   "method": "ótimo exato (DP)",
+   "metrics": {
+    "cars": 5,
+    "fare": 164.8195899002936,
+    "km": 105.63354436952478,
+    "carMinutes": 205.61345546908177,
+    "maxDetourMin": 14.855549297468455,
+    "meanDetourMin": 5.463706863607674,
+    "alone": 1,
+    "invalidCars": 0,
+    "occupancy": 2.4
+   },
+   "cpuMs": 120.06875799999989
+  },
+  {
+   "instance": "misto-12",
+   "n": 12,
+   "method": "atual (Normal)",
+   "metrics": {
+    "cars": 4,
+    "fare": 166.79046188927077,
+    "km": 109.75699883085107,
+    "carMinutes": 200.28881587667288,
+    "maxDetourMin": 17.17138742507819,
+    "meanDetourMin": 6.83297407153402,
+    "alone": 0,
+    "invalidCars": 1,
+    "occupancy": 3
+   },
+   "cpuMs": 4.355144000000109
+  },
+  {
+   "instance": "misto-12",
+   "n": 12,
+   "method": "atual (Conservador)",
+   "metrics": {
+    "cars": 4,
+    "fare": 166.79046188927077,
+    "km": 109.75699883085107,
+    "carMinutes": 200.28881587667288,
+    "maxDetourMin": 17.17138742507819,
+    "meanDetourMin": 6.83297407153402,
+    "alone": 0,
+    "invalidCars": 1,
+    "occupancy": 3
+   },
+   "cpuMs": 5.007848000000195
+  },
+  {
+   "instance": "misto-12",
+   "n": 12,
+   "method": "atual (Normal) + melhor ordem",
+   "metrics": {
+    "cars": 4,
+    "fare": 166.79046188927077,
+    "km": 109.75699883085107,
+    "carMinutes": 200.28881587667288,
+    "maxDetourMin": 17.17138742507819,
+    "meanDetourMin": 6.83297407153402,
+    "alone": 0,
+    "invalidCars": 1,
+    "occupancy": 3
+   }
+  },
+  {
+   "instance": "misto-12",
+   "n": 12,
+   "method": "atual (Normal), rejeitados divididos",
+   "metrics": {
+    "cars": 5,
+    "fare": 189.7876376621206,
+    "km": 125.40810384658911,
+    "carMinutes": 221.69361715436278,
+    "maxDetourMin": 11.508570082995076,
+    "meanDetourMin": 5.417269736013241,
+    "alone": 1,
+    "invalidCars": 0,
+    "occupancy": 2.4
+   }
+  },
+  {
+   "instance": "misto-12",
+   "n": 12,
+   "method": "busca local simples (a partir do atual)",
+   "metrics": {
+    "cars": 5,
+    "fare": 189.7876376621206,
+    "km": 125.40810384658911,
+    "carMinutes": 221.69361715436278,
+    "maxDetourMin": 11.508570082995076,
+    "meanDetourMin": 5.417269736013241,
+    "alone": 1,
+    "invalidCars": 0,
+    "occupancy": 2.4
+   },
+   "cpuMs": 2.0507709999997132
+  },
+  {
+   "instance": "misto-12",
+   "n": 12,
+   "method": "busca local iterada (100 it.)",
+   "metrics": {
+    "cars": 5,
+    "fare": 189.78763766212057,
+    "km": 125.4081038465891,
+    "carMinutes": 221.69361715436278,
+    "maxDetourMin": 11.508570082995076,
+    "meanDetourMin": 5.417269736013241,
+    "alone": 1,
+    "invalidCars": 0,
+    "occupancy": 2.4
+   },
+   "cpuMs": 39.897207999999864,
+   "extra": {
+    "evaluations": 306
+   }
+  },
+  {
+   "instance": "misto-12",
+   "n": 12,
+   "method": "busca local, perfil conforto (R$ 0,50/min de desvio)",
+   "metrics": {
+    "cars": 5,
+    "fare": 193.00541471837553,
+    "km": 128.244672268289,
+    "carMinutes": 222.18137611628816,
+    "maxDetourMin": 14.116874408045646,
+    "meanDetourMin": 4.793922393753058,
+    "alone": 1,
+    "invalidCars": 0,
+    "occupancy": 2.4
+   }
+  },
+  {
+   "instance": "misto-12",
+   "n": 12,
+   "method": "ótimo exato (DP)",
+   "metrics": {
+    "cars": 5,
+    "fare": 189.78763766212057,
+    "km": 125.4081038465891,
+    "carMinutes": 221.69361715436278,
+    "maxDetourMin": 11.508570082995076,
+    "meanDetourMin": 5.417269736013241,
+    "alone": 1,
+    "invalidCars": 0,
+    "occupancy": 2.4
+   },
+   "cpuMs": 85.53667399999995
+  },
+  {
+   "instance": "demo-30",
+   "n": 30,
+   "method": "atual (Normal)",
+   "metrics": {
+    "cars": 10,
+    "fare": 364.4372333333334,
+    "km": 261.159,
+    "carMinutes": 310.8116666666666,
+    "maxDetourMin": 20.288333333333338,
+    "meanDetourMin": 3.815222222222221,
+    "alone": 2,
+    "invalidCars": 1,
+    "occupancy": 3
+   },
+   "cpuMs": 7.615036000000146
+  },
+  {
+   "instance": "demo-30",
+   "n": 30,
+   "method": "atual (Conservador)",
+   "metrics": {
+    "cars": 10,
+    "fare": 344.57570000000004,
+    "km": 245.447,
+    "carMinutes": 297.91999999999996,
+    "maxDetourMin": 13.701666666666664,
+    "meanDetourMin": 3.3132777777777775,
+    "alone": 2,
+    "invalidCars": 0,
+    "occupancy": 3
+   },
+   "cpuMs": 8.92218099999991
+  },
+  {
+   "instance": "demo-30",
+   "n": 30,
+   "method": "atual (Normal) + melhor ordem",
+   "metrics": {
+    "cars": 10,
+    "fare": 364.051,
+    "km": 260.32,
+    "carMinutes": 313.49499999999995,
+    "maxDetourMin": 20.288333333333338,
+    "meanDetourMin": 4.163777777777778,
+    "alone": 2,
+    "invalidCars": 1,
+    "occupancy": 3
+   }
+  },
+  {
+   "instance": "demo-30",
+   "n": 30,
+   "method": "atual (Normal), rejeitados divididos",
+   "metrics": {
+    "cars": 11,
+    "fare": 378.4667,
+    "km": 270.057,
+    "carMinutes": 324.5199999999999,
+    "maxDetourMin": 12.486666666666668,
+    "meanDetourMin": 3.1389444444444434,
+    "alone": 3,
+    "invalidCars": 0,
+    "occupancy": 2.727272727272727
+   }
+  },
+  {
+   "instance": "demo-30",
+   "n": 30,
+   "method": "busca local simples (a partir do atual)",
+   "metrics": {
+    "cars": 9,
+    "fare": 327.249,
+    "km": 234.87,
+    "carMinutes": 276.96,
+    "maxDetourMin": 10.889999999999997,
+    "meanDetourMin": 3.3592777777777765,
+    "alone": 1,
+    "invalidCars": 0,
+    "occupancy": 3.3333333333333335
+   },
+   "cpuMs": 30.22016399999984
+  },
+  {
+   "instance": "demo-30",
+   "n": 30,
+   "method": "busca local iterada (300 it.)",
+   "metrics": {
+    "cars": 9,
+    "fare": 319.5301,
+    "km": 227.671,
+    "carMinutes": 277.96000000000004,
+    "maxDetourMin": 14.836666666666668,
+    "meanDetourMin": 3.3646111111111114,
+    "alone": 2,
+    "invalidCars": 0,
+    "occupancy": 3.3333333333333335
+   },
+   "cpuMs": 601.1175440000002,
+   "extra": {
+    "evaluations": 13342
+   }
+  },
+  {
+   "instance": "demo-30",
+   "n": 30,
+   "method": "busca local, perfil conforto (R$ 0,50/min de desvio)",
+   "metrics": {
+    "cars": 10,
+    "fare": 324.5506,
+    "km": 229.996,
+    "carMinutes": 282.775,
+    "maxDetourMin": 9.196666666666665,
+    "meanDetourMin": 2.3080000000000007,
+    "alone": 2,
+    "invalidCars": 0,
+    "occupancy": 3
+   }
+  },
+  {
+   "instance": "aglomerado-100",
+   "n": 100,
+   "method": "atual (Normal)",
+   "metrics": {
+    "cars": 27,
+    "fare": 850.9307100708586,
+    "km": 537.96650808842,
+    "carMinutes": 1093.3377558679836,
+    "maxDetourMin": 27.48055009783274,
+    "meanDetourMin": 8.191447932291407,
+    "alone": 2,
+    "invalidCars": 12,
+    "occupancy": 3.7037037037037037
+   },
+   "cpuMs": 67.27998899999966
+  },
+  {
+   "instance": "aglomerado-100",
+   "n": 100,
+   "method": "atual (Conservador)",
+   "metrics": {
+    "cars": 27,
+    "fare": 775.9000031474891,
+    "km": 483.4550412411687,
+    "carMinutes": 1017.997288911018,
+    "maxDetourMin": 20.02013236483983,
+    "meanDetourMin": 6.686608328307729,
+    "alone": 0,
+    "invalidCars": 8,
+    "occupancy": 3.7037037037037037
+   },
+   "cpuMs": 109.08264599999984
+  },
+  {
+   "instance": "aglomerado-100",
+   "n": 100,
+   "method": "atual (Normal) + melhor ordem",
+   "metrics": {
+    "cars": 27,
+    "fare": 845.4663741721987,
+    "km": 532.249263410855,
+    "carMinutes": 1097.4609221012913,
+    "maxDetourMin": 26.482325508427728,
+    "meanDetourMin": 8.859862054240999,
+    "alone": 2,
+    "invalidCars": 12,
+    "occupancy": 3.7037037037037037
+   }
+  },
+  {
+   "instance": "aglomerado-100",
+   "n": 100,
+   "method": "atual (Normal), rejeitados divididos",
+   "metrics": {
+    "cars": 39,
+    "fare": 936.50878478122,
+    "km": 587.3156041742141,
+    "carMinutes": 1158.684120934894,
+    "maxDetourMin": 14.907275442968235,
+    "meanDetourMin": 3.986179123164359,
+    "alone": 10,
+    "invalidCars": 0,
+    "occupancy": 2.5641025641025643
+   }
+  },
+  {
+   "instance": "aglomerado-100",
+   "n": 100,
+   "method": "busca local simples (a partir do atual)",
+   "metrics": {
+    "cars": 26,
+    "fare": 695.5400505735927,
+    "km": 429.0018032772224,
+    "carMinutes": 921.9146858495183,
+    "maxDetourMin": 14.805985213126656,
+    "meanDetourMin": 5.247398545791332,
+    "alone": 0,
+    "invalidCars": 0,
+    "occupancy": 3.8461538461538463
+   },
+   "cpuMs": 505.66310299999986
+  },
+  {
+   "instance": "aglomerado-100",
+   "n": 100,
+   "method": "busca local iterada (150 it.)",
+   "metrics": {
+    "cars": 25,
+    "fare": 692.2063287285766,
+    "km": 427.12351805266303,
+    "carMinutes": 924.3522943532366,
+    "maxDetourMin": 14.805985213126656,
+    "meanDetourMin": 5.533182085390303,
+    "alone": 0,
+    "invalidCars": 0,
+    "occupancy": 4
+   },
+   "cpuMs": 5312.958730999999,
+   "extra": {
+    "evaluations": 147481
+   }
+  },
+  {
+   "instance": "aglomerado-100",
+   "n": 100,
+   "method": "busca local, perfil conforto (R$ 0,50/min de desvio)",
+   "metrics": {
+    "cars": 29,
+    "fare": 740.3666300721678,
+    "km": 461.1748112920648,
+    "carMinutes": 947.8203661603907,
+    "maxDetourMin": 14.805985213126656,
+    "meanDetourMin": 3.5394459010171295,
+    "alone": 0,
+    "invalidCars": 0,
+    "occupancy": 3.4482758620689653
+   }
+  },
+  {
+   "instance": "espalhado-100",
+   "n": 100,
+   "method": "atual (Normal)",
+   "metrics": {
+    "cars": 27,
+    "fare": 1060.7182130732976,
+    "km": 681.5102947193465,
+    "carMinutes": 1352.7844444100826,
+    "maxDetourMin": 30.04956734430933,
+    "meanDetourMin": 11.10829990506316,
+    "alone": 0,
+    "invalidCars": 25,
+    "occupancy": 3.7037037037037037
+   },
+   "cpuMs": 104.6633699999984
+  },
+  {
+   "instance": "espalhado-100",
+   "n": 100,
+   "method": "atual (Conservador)",
+   "metrics": {
+    "cars": 33,
+    "fare": 1120.7866935858874,
+    "km": 717.6164390861766,
+    "carMinutes": 1409.5430529554649,
+    "maxDetourMin": 21.26432238395407,
+    "meanDetourMin": 7.495980399403406,
+    "alone": 2,
+    "invalidCars": 15,
+    "occupancy": 3.0303030303030303
+   },
+   "cpuMs": 207.89580299999943
+  },
+  {
+   "instance": "espalhado-100",
+   "n": 100,
+   "method": "atual (Normal) + melhor ordem",
+   "metrics": {
+    "cars": 27,
+    "fare": 1050.5482482947787,
+    "km": 671.8180116648987,
+    "carMinutes": 1355.2421773169503,
+    "maxDetourMin": 34.038445504554794,
+    "meanDetourMin": 11.297214970693775,
+    "alone": 0,
+    "invalidCars": 25,
+    "occupancy": 3.7037037037037037
+   }
+  },
+  {
+   "instance": "espalhado-100",
+   "n": 100,
+   "method": "atual (Normal), rejeitados divididos",
+   "metrics": {
+    "cars": 52,
+    "fare": 1411.2348242925705,
+    "km": 909.2796691251208,
+    "carMinutes": 1661.9578703247228,
+    "maxDetourMin": 14.033708274838144,
+    "meanDetourMin": 3.389152767227396,
+    "alone": 19,
+    "invalidCars": 0,
+    "occupancy": 1.9230769230769231
+   }
+  },
+  {
+   "instance": "espalhado-100",
+   "n": 100,
+   "method": "busca local simples (a partir do atual)",
+   "metrics": {
+    "cars": 31,
+    "fare": 1004.2327189258755,
+    "km": 635.0744577394457,
+    "carMinutes": 1295.754077062427,
+    "maxDetourMin": 14.765379985388442,
+    "meanDetourMin": 5.693374902894667,
+    "alone": 0,
+    "invalidCars": 0,
+    "occupancy": 3.225806451612903
+   },
+   "cpuMs": 760.192113000001
+  },
+  {
+   "instance": "espalhado-100",
+   "n": 100,
+   "method": "busca local iterada (150 it.)",
+   "metrics": {
+    "cars": 30,
+    "fare": 968.4667773393043,
+    "km": 609.2764890058405,
+    "carMinutes": 1266.3131971643982,
+    "maxDetourMin": 14.855645632519986,
+    "meanDetourMin": 5.9303459812883315,
+    "alone": 0,
+    "invalidCars": 0,
+    "occupancy": 3.3333333333333335
+   },
+   "cpuMs": 5348.445314000002,
+   "extra": {
+    "evaluations": 117345
+   }
+  },
+  {
+   "instance": "espalhado-100",
+   "n": 100,
+   "method": "busca local, perfil conforto (R$ 0,50/min de desvio)",
+   "metrics": {
+    "cars": 33,
+    "fare": 1006.9974299973337,
+    "km": 637.2952327675373,
+    "carMinutes": 1282.3633697652122,
+    "maxDetourMin": 14.92976674424605,
+    "meanDetourMin": 4.5561310935949155,
+    "alone": 0,
+    "invalidCars": 0,
+    "occupancy": 3.0303030303030303
+   }
+  },
+  {
+   "instance": "misto-100",
+   "n": 100,
+   "method": "atual (Normal)",
+   "metrics": {
+    "cars": 28,
+    "fare": 1098.50418459675,
+    "km": 705.5947131466136,
+    "carMinutes": 1401.750000677375,
+    "maxDetourMin": 33.54093227437875,
+    "meanDetourMin": 11.04802862359629,
+    "alone": 1,
+    "invalidCars": 25,
+    "occupancy": 3.5714285714285716
+   },
+   "cpuMs": 91.63727400000062
+  },
+  {
+   "instance": "misto-100",
+   "n": 100,
+   "method": "atual (Conservador)",
+   "metrics": {
+    "cars": 31,
+    "fare": 1008.8927815194052,
+    "km": 638.6633567601348,
+    "carMinutes": 1299.315445416284,
+    "maxDetourMin": 20.35999665158619,
+    "meanDetourMin": 7.257867600875102,
+    "alone": 2,
+    "invalidCars": 17,
+    "occupancy": 3.225806451612903
+   },
+   "cpuMs": 125.14505500000087
+  },
+  {
+   "instance": "misto-100",
+   "n": 100,
+   "method": "atual (Normal) + melhor ordem",
+   "metrics": {
+    "cars": 28,
+    "fare": 1088.660605853865,
+    "km": 694.5844426139864,
+    "carMinutes": 1413.088594892399,
+    "maxDetourMin": 33.54093227437875,
+    "meanDetourMin": 11.42511516095988,
+    "alone": 1,
+    "invalidCars": 25,
+    "occupancy": 3.5714285714285716
+   }
+  },
+  {
+   "instance": "misto-100",
+   "n": 100,
+   "method": "atual (Normal), rejeitados divididos",
+   "metrics": {
+    "cars": 53,
+    "fare": 1400.9077295759366,
+    "km": 899.8694645591618,
+    "carMinutes": 1657.7565928042948,
+    "maxDetourMin": 13.923267165500915,
+    "meanDetourMin": 3.3490128801236008,
+    "alone": 21,
+    "invalidCars": 0,
+    "occupancy": 1.8867924528301887
+   }
+  },
+  {
+   "instance": "misto-100",
+   "n": 100,
+   "method": "busca local simples (a partir do atual)",
+   "metrics": {
+    "cars": 29,
+    "fare": 898.841165461815,
+    "km": 560.1009621063487,
+    "carMinutes": 1196.1505357241556,
+    "maxDetourMin": 14.984093229297354,
+    "meanDetourMin": 6.0632607882974385,
+    "alone": 0,
+    "invalidCars": 0,
+    "occupancy": 3.4482758620689653
+   },
+   "cpuMs": 548.0631710000016
+  },
+  {
+   "instance": "misto-100",
+   "n": 100,
+   "method": "busca local iterada (150 it.)",
+   "metrics": {
+    "cars": 28,
+    "fare": 873.6544526950199,
+    "km": 542.8804384642773,
+    "carMinutes": 1172.4298519215733,
+    "maxDetourMin": 14.984093229297354,
+    "meanDetourMin": 6.3302550566925095,
+    "alone": 0,
+    "invalidCars": 0,
+    "occupancy": 3.5714285714285716
+   },
+   "cpuMs": 6455.295533500001,
+   "extra": {
+    "evaluations": 141122
+   }
+  },
+  {
+   "instance": "misto-100",
+   "n": 100,
+   "method": "busca local, perfil conforto (R$ 0,50/min de desvio)",
+   "metrics": {
+    "cars": 29,
+    "fare": 886.7888747122734,
+    "km": 553.9439542172539,
+    "carMinutes": 1169.7526253664694,
+    "maxDetourMin": 14.9773360699823,
+    "meanDetourMin": 5.347166847083871,
+    "alone": 0,
+    "invalidCars": 0,
+    "occupancy": 3.4482758620689653
+   }
+  }
+ ],
+ "scale": [
+  {
+   "instance": "demo-12-amostra1",
+   "n": 12,
+   "externalCalls": 1,
+   "largestRequest": 13,
+   "cpuMsCold": 9.532287999999994,
+   "cpuMsWarm": 5.064953000000003,
+   "heapDeltaMb": 2.1983489990234375
+  },
+  {
+   "instance": "demo-12-amostra2",
+   "n": 12,
+   "externalCalls": 1,
+   "largestRequest": 13,
+   "cpuMsCold": 2.831997000000001,
+   "cpuMsWarm": 2.771601999999973,
+   "heapDeltaMb": 2.9766082763671875
+  },
+  {
+   "instance": "demo-12-amostra3",
+   "n": 12,
+   "externalCalls": 1,
+   "largestRequest": 13,
+   "cpuMsCold": 1.555199000000016,
+   "cpuMsWarm": 1.3147649999999658,
+   "heapDeltaMb": 1.100738525390625
+  },
+  {
+   "instance": "demo-12-amostra4",
+   "n": 12,
+   "externalCalls": 1,
+   "largestRequest": 13,
+   "cpuMsCold": 1.29400899999996,
+   "cpuMsWarm": 1.771113000000014,
+   "heapDeltaMb": 1.0606155395507812
+  },
+  {
+   "instance": "demo-12-amostra5",
+   "n": 12,
+   "externalCalls": 1,
+   "largestRequest": 13,
+   "cpuMsCold": 1.638627999999926,
+   "cpuMsWarm": 2.159456999999975,
+   "heapDeltaMb": 1.0658493041992188
+  },
+  {
+   "instance": "aglomerado-12",
+   "n": 12,
+   "externalCalls": 1,
+   "largestRequest": 13,
+   "cpuMsCold": 4.298019999999951,
+   "cpuMsWarm": 3.09417899999994,
+   "heapDeltaMb": 1.9388656616210938
+  },
+  {
+   "instance": "espalhado-12",
+   "n": 12,
+   "externalCalls": 1,
+   "largestRequest": 13,
+   "cpuMsCold": 3.6740389999999934,
+   "cpuMsWarm": 3.6885000000002037,
+   "heapDeltaMb": 2.45489501953125
+  },
+  {
+   "instance": "misto-12",
+   "n": 12,
+   "externalCalls": 1,
+   "largestRequest": 13,
+   "cpuMsCold": 5.278600999999981,
+   "cpuMsWarm": 4.355144000000109,
+   "heapDeltaMb": 2.9865036010742188
+  },
+  {
+   "instance": "demo-30",
+   "n": 30,
+   "externalCalls": 3,
+   "largestRequest": 24,
+   "cpuMsCold": 5.618475000000217,
+   "cpuMsWarm": 7.615036000000146,
+   "heapDeltaMb": 3.98089599609375
+  },
+  {
+   "instance": "aglomerado-100",
+   "n": 100,
+   "externalCalls": 36,
+   "largestRequest": 24,
+   "cpuMsCold": 87.74604999999974,
+   "cpuMsWarm": 67.27998899999966,
+   "heapDeltaMb": 3.1646957397460938
+  },
+  {
+   "instance": "espalhado-100",
+   "n": 100,
+   "externalCalls": 36,
+   "largestRequest": 24,
+   "cpuMsCold": 78.45728500000041,
+   "cpuMsWarm": 104.6633699999984,
+   "heapDeltaMb": 3.2282867431640625
+  },
+  {
+   "instance": "misto-100",
+   "n": 100,
+   "externalCalls": 36,
+   "largestRequest": 24,
+   "cpuMsCold": 101.30711099999462,
+   "cpuMsWarm": 91.63727400000062,
+   "heapDeltaMb": 9.337364196777344
+  }
+ ],
+ "problems": {
+  "demo-12-amostra1": {
+   "aloneCouldJoin": [],
+   "mergeableCars": [],
+   "worseStopOrder": [],
+   "rejectedRepairable": []
+  },
+  "demo-12-amostra2": {
+   "aloneCouldJoin": [],
+   "mergeableCars": [],
+   "worseStopOrder": [
+    {
+     "car": 3,
+     "productionFare": 30.211933333333334,
+     "bestFare": 30.20446666666667,
+     "productionMaxDetourMin": 6.018333333333332,
+     "bestMaxDetourMin": 6.795000000000001
+    }
+   ],
+   "rejectedRepairable": []
+  },
+  "demo-12-amostra3": {
+   "aloneCouldJoin": [],
+   "mergeableCars": [],
+   "worseStopOrder": [
+    {
+     "car": 4,
+     "productionFare": 31.037333333333336,
+     "bestFare": 29.390833333333337,
+     "productionMaxDetourMin": 4.398333333333335,
+     "bestMaxDetourMin": 5.05333333333333
+    }
+   ],
+   "rejectedRepairable": [
+    {
+     "car": 3,
+     "repairedCars": 2,
+     "repairedFare": 59.512266666666676,
+     "productionFare": 50.994733333333336
+    }
+   ]
+  },
+  "demo-12-amostra4": {
+   "aloneCouldJoin": [],
+   "mergeableCars": [],
+   "worseStopOrder": [],
+   "rejectedRepairable": []
+  },
+  "demo-12-amostra5": {
+   "aloneCouldJoin": [],
+   "mergeableCars": [],
+   "worseStopOrder": [],
+   "rejectedRepairable": [
+    {
+     "car": 1,
+     "repairedCars": 2,
+     "repairedFare": 31.631933333333336,
+     "productionFare": 32.86743333333334
+    },
+    {
+     "car": 2,
+     "repairedCars": 2,
+     "repairedFare": 63.1268,
+     "productionFare": 54.62050000000001
+    }
+   ]
+  },
+  "aglomerado-12": {
+   "aloneCouldJoin": [],
+   "mergeableCars": [],
+   "worseStopOrder": [],
+   "rejectedRepairable": [
+    {
+     "car": 1,
+     "repairedCars": 2,
+     "repairedFare": 15.319532990817915,
+     "productionFare": 15.628631508850624
+    },
+    {
+     "car": 3,
+     "repairedCars": 2,
+     "repairedFare": 61.18410012165374,
+     "productionFare": 42.32672570627135
+    }
+   ]
+  },
+  "espalhado-12": {
+   "aloneCouldJoin": [],
+   "mergeableCars": [],
+   "worseStopOrder": [],
+   "rejectedRepairable": [
+    {
+     "car": 2,
+     "repairedCars": 2,
+     "repairedFare": 44.76227543149419,
+     "productionFare": 36.95795387378767
+    }
+   ]
+  },
+  "misto-12": {
+   "aloneCouldJoin": [],
+   "mergeableCars": [],
+   "worseStopOrder": [],
+   "rejectedRepairable": [
+    {
+     "car": 4,
+     "repairedCars": 2,
+     "repairedFare": 70.54600724234966,
+     "productionFare": 47.54883146949986
+    }
+   ]
+  },
+  "demo-30": {
+   "aloneCouldJoin": [],
+   "mergeableCars": [],
+   "worseStopOrder": [
+    {
+     "car": 1,
+     "productionFare": 11.4854,
+     "bestFare": 11.4126,
+     "productionMaxDetourMin": 3.703333333333333,
+     "bestMaxDetourMin": 6.0633333333333335
+    },
+    {
+     "car": 3,
+     "productionFare": 24.015100000000004,
+     "bestFare": 23.709133333333334,
+     "productionMaxDetourMin": 12.486666666666668,
+     "bestMaxDetourMin": 13.063333333333333
+    },
+    {
+     "car": 7,
+     "productionFare": 30.211933333333334,
+     "bestFare": 30.20446666666667,
+     "productionMaxDetourMin": 6.018333333333332,
+     "bestMaxDetourMin": 6.795000000000001
+    }
+   ],
+   "rejectedRepairable": [
+    {
+     "car": 5,
+     "repairedCars": 2,
+     "repairedFare": 71.60563333333334,
+     "productionFare": 57.57616666666668
+    }
+   ]
+  },
+  "aglomerado-100": {
+   "aloneCouldJoin": [],
+   "mergeableCars": [],
+   "worseStopOrder": [
+    {
+     "car": 11,
+     "productionFare": 24.99949323603783,
+     "bestFare": 24.1279316763457,
+     "productionMaxDetourMin": 14.149691950893581,
+     "bestMaxDetourMin": 14.754934479220234
+    },
+    {
+     "car": 13,
+     "productionFare": 31.462948702309824,
+     "bestFare": 29.563049451753873,
+     "productionMaxDetourMin": 13.788441992869112,
+     "bestMaxDetourMin": 14.362029776142053
+    },
+    {
+     "car": 24,
+     "productionFare": 39.10020788479664,
+     "bestFare": 38.751816756540116,
+     "productionMaxDetourMin": 10.320966920432246,
+     "bestMaxDetourMin": 12.223217908886788
+    }
+   ],
+   "rejectedRepairable": [
+    {
+     "car": 2,
+     "repairedCars": 2,
+     "repairedFare": 16.384449963017445,
+     "productionFare": 14.034509160112453
+    },
+    {
+     "car": 3,
+     "repairedCars": 2,
+     "repairedFare": 18.331619287910918,
+     "productionFare": 21.9072918069324
+    },
+    {
+     "car": 4,
+     "repairedCars": 2,
+     "repairedFare": 21.190237393832007,
+     "productionFare": 17.77592269315786
+    },
+    {
+     "car": 5,
+     "repairedCars": 2,
+     "repairedFare": 24.37589788298307,
+     "productionFare": 27.749715745343387
+    },
+    {
+     "car": 8,
+     "repairedCars": 2,
+     "repairedFare": 27.372715480839005,
+     "productionFare": 25.247065938854355
+    },
+    {
+     "car": 9,
+     "repairedCars": 2,
+     "repairedFare": 30.667517384374023,
+     "productionFare": 31.575485158090174
+    },
+    {
+     "car": 10,
+     "repairedCars": 2,
+     "repairedFare": 41.44400154346533,
+     "productionFare": 33.79966092765719
+    },
+    {
+     "car": 14,
+     "repairedCars": 2,
+     "repairedFare": 54.59552804414656,
+     "productionFare": 35.42701179897607
+    },
+    {
+     "car": 15,
+     "repairedCars": 2,
+     "repairedFare": 60.53278251336289,
+     "productionFare": 44.21067764827025
+    },
+    {
+     "car": 17,
+     "repairedCars": 2,
+     "repairedFare": 60.990887535367584,
+     "productionFare": 49.261837848336675
+    },
+    {
+     "car": 19,
+     "repairedCars": 2,
+     "repairedFare": 59.51334285328965,
+     "productionFare": 45.93494574077978
+    },
+    {
+     "car": 22,
+     "repairedCars": 2,
+     "repairedFare": 64.89378233452788,
+     "productionFare": 47.79056304024451
+    }
+   ]
+  },
+  "espalhado-100": {
+   "aloneCouldJoin": [],
+   "mergeableCars": [],
+   "worseStopOrder": [
+    {
+     "car": 23,
+     "productionFare": 41.79949774157693,
+     "bestFare": 41.196396332639154,
+     "productionMaxDetourMin": 14.033708274838144,
+     "bestMaxDetourMin": 14.453659497143674
+    }
+   ],
+   "rejectedRepairable": [
+    {
+     "car": 1,
+     "repairedCars": 2,
+     "repairedFare": 19.134253757735316,
+     "productionFare": 19.516584265583468
+    },
+    {
+     "car": 2,
+     "repairedCars": 2,
+     "repairedFare": 16.46354453187363,
+     "productionFare": 20.238131208354012
+    },
+    {
+     "car": 3,
+     "repairedCars": 2,
+     "repairedFare": 36.14159461258666,
+     "productionFare": 31.988468170173263
+    },
+    {
+     "car": 4,
+     "repairedCars": 2,
+     "repairedFare": 30.324384502348572,
+     "productionFare": 27.42775769517137
+    },
+    {
+     "car": 5,
+     "repairedCars": 2,
+     "repairedFare": 34.49115390047751,
+     "productionFare": 31.899418811661093
+    },
+    {
+     "car": 6,
+     "repairedCars": 2,
+     "repairedFare": 37.74311315110663,
+     "productionFare": 30.957437159108025
+    },
+    {
+     "car": 7,
+     "repairedCars": 2,
+     "repairedFare": 38.69697645588049,
+     "productionFare": 25.938943345259563
+    },
+    {
+     "car": 8,
+     "repairedCars": 2,
+     "repairedFare": 45.33067692561019,
+     "productionFare": 33.964626334119885
+    },
+    {
+     "car": 9,
+     "repairedCars": 2,
+     "repairedFare": 44.14287988238583,
+     "productionFare": 30.608077196835865
+    },
+    {
+     "car": 10,
+     "repairedCars": 2,
+     "repairedFare": 55.9204596616841,
+     "productionFare": 38.43884967692475
+    },
+    {
+     "car": 12,
+     "repairedCars": 2,
+     "repairedFare": 52.17430938540434,
+     "productionFare": 38.41614090666843
+    },
+    {
+     "car": 13,
+     "repairedCars": 2,
+     "repairedFare": 52.071370130636026,
+     "productionFare": 38.25098585092727
+    },
+    {
+     "car": 14,
+     "repairedCars": 2,
+     "repairedFare": 55.029157991386775,
+     "productionFare": 47.155387946266785
+    },
+    {
+     "car": 15,
+     "repairedCars": 2,
+     "repairedFare": 57.648357575060686,
+     "productionFare": 48.503657166205386
+    },
+    {
+     "car": 16,
+     "repairedCars": 2,
+     "repairedFare": 63.31996800369374,
+     "productionFare": 43.264979398856326
+    },
+    {
+     "car": 17,
+     "repairedCars": 2,
+     "repairedFare": 56.11725314709902,
+     "productionFare": 46.62920483687294
+    },
+    {
+     "car": 18,
+     "repairedCars": 2,
+     "repairedFare": 57.53696692380175,
+     "productionFare": 46.2970825007629
+    },
+    {
+     "car": 19,
+     "repairedCars": 2,
+     "repairedFare": 61.556014235770625,
+     "productionFare": 40.89402747723652
+    },
+    {
+     "car": 20,
+     "repairedCars": 2,
+     "repairedFare": 68.70729412441155,
+     "productionFare": 47.00043188141471
+    },
+    {
+     "car": 21,
+     "repairedCars": 2,
+     "repairedFare": 68.91662363351665,
+     "productionFare": 48.20808182013928
+    },
+    {
+     "car": 22,
+     "repairedCars": 2,
+     "repairedFare": 72.11641053986938,
+     "productionFare": 44.3427400162678
+    },
+    {
+     "car": 24,
+     "repairedCars": 2,
+     "repairedFare": 69.02268717404975,
+     "productionFare": 56.22523755158977
+    },
+    {
+     "car": 25,
+     "repairedCars": 2,
+     "repairedFare": 75.43084658204273,
+     "productionFare": 51.9153570125764
+    },
+    {
+     "car": 26,
+     "repairedCars": 2,
+     "repairedFare": 80.65909756628648,
+     "productionFare": 49.02281428051821
+    },
+    {
+     "car": 27,
+     "repairedCars": 2,
+     "repairedFare": 93.92726763354565,
+     "productionFare": 55.001628299497156
+    }
+   ]
+  },
+  "misto-100": {
+   "aloneCouldJoin": [],
+   "mergeableCars": [],
+   "worseStopOrder": [
+    {
+     "car": 9,
+     "productionFare": 22.513889232433144,
+     "bestFare": 22.060244182344775,
+     "productionMaxDetourMin": 10.783831613638293,
+     "bestMaxDetourMin": 11.126919929549107
+    }
+   ],
+   "rejectedRepairable": [
+    {
+     "car": 1,
+     "repairedCars": 2,
+     "repairedFare": 20.733043951603975,
+     "productionFare": 21.815641024679294
+    },
+    {
+     "car": 2,
+     "repairedCars": 2,
+     "repairedFare": 33.65759078462141,
+     "productionFare": 27.66177335929639
+    },
+    {
+     "car": 3,
+     "repairedCars": 2,
+     "repairedFare": 30.160244431737617,
+     "productionFare": 31.236734103569972
+    },
+    {
+     "car": 4,
+     "repairedCars": 2,
+     "repairedFare": 30.37555604657907,
+     "productionFare": 30.377450641371077
+    },
+    {
+     "car": 5,
+     "repairedCars": 2,
+     "repairedFare": 29.798635428590096,
+     "productionFare": 26.13256090897424
+    },
+    {
+     "car": 6,
+     "repairedCars": 2,
+     "repairedFare": 31.532851963154666,
+     "productionFare": 31.30810197505957
+    },
+    {
+     "car": 7,
+     "repairedCars": 2,
+     "repairedFare": 41.8600135574631,
+     "productionFare": 35.24888871596929
+    },
+    {
+     "car": 8,
+     "repairedCars": 2,
+     "repairedFare": 40.92232874386035,
+     "productionFare": 38.92625227073258
+    },
+    {
+     "car": 10,
+     "repairedCars": 2,
+     "repairedFare": 41.95685386417057,
+     "productionFare": 27.673782672871322
+    },
+    {
+     "car": 11,
+     "repairedCars": 2,
+     "repairedFare": 46.01939296128293,
+     "productionFare": 33.60756868085096
+    },
+    {
+     "car": 12,
+     "repairedCars": 2,
+     "repairedFare": 46.86074133895501,
+     "productionFare": 35.47062747104056
+    },
+    {
+     "car": 13,
+     "repairedCars": 2,
+     "repairedFare": 50.571955033754236,
+     "productionFare": 46.71618117880918
+    },
+    {
+     "car": 14,
+     "repairedCars": 2,
+     "repairedFare": 44.83884065777737,
+     "productionFare": 30.42646863140963
+    },
+    {
+     "car": 15,
+     "repairedCars": 2,
+     "repairedFare": 46.34290494058875,
+     "productionFare": 41.46607804408927
+    },
+    {
+     "car": 16,
+     "repairedCars": 2,
+     "repairedFare": 59.88818555599017,
+     "productionFare": 45.54565802543432
+    },
+    {
+     "car": 17,
+     "repairedCars": 2,
+     "repairedFare": 62.816484642623735,
+     "productionFare": 44.99319480396342
+    },
+    {
+     "car": 18,
+     "repairedCars": 2,
+     "repairedFare": 62.00265649926955,
+     "productionFare": 40.12190556418092
+    },
+    {
+     "car": 19,
+     "repairedCars": 2,
+     "repairedFare": 60.602192271220424,
+     "productionFare": 44.968838611350435
+    },
+    {
+     "car": 20,
+     "repairedCars": 2,
+     "repairedFare": 68.10118512015154,
+     "productionFare": 48.17005508969782
+    },
+    {
+     "car": 21,
+     "repairedCars": 2,
+     "repairedFare": 65.12133186006629,
+     "productionFare": 49.70726673999579
+    },
+    {
+     "car": 22,
+     "repairedCars": 2,
+     "repairedFare": 59.00930352688081,
+     "productionFare": 44.89427481145879
+    },
+    {
+     "car": 23,
+     "repairedCars": 2,
+     "repairedFare": 82.2682041960075,
+     "productionFare": 59.14999123778875
+    },
+    {
+     "car": 24,
+     "repairedCars": 2,
+     "repairedFare": 67.72322672116849,
+     "productionFare": 44.569854433747416
+    },
+    {
+     "car": 26,
+     "repairedCars": 2,
+     "repairedFare": 79.62374949515808,
+     "productionFare": 52.415458909680595
+    },
+    {
+     "car": 27,
+     "repairedCars": 2,
+     "repairedFare": 81.84369453947315,
+     "productionFare": 49.6230152469404
+    }
+   ]
+  }
+ },
+ "sensitivity": {
+  "demo-12-amostra1": {
+   "deterministic": true,
+   "shuffles": 10,
+   "differentPartitions": 0,
+   "fareMin": 153.99493333333336,
+   "fareMax": 153.99493333333336
+  },
+  "demo-12-amostra2": {
+   "deterministic": true,
+   "shuffles": 10,
+   "differentPartitions": 0,
+   "fareMin": 150.69613333333334,
+   "fareMax": 150.69613333333334
+  },
+  "demo-12-amostra3": {
+   "deterministic": true,
+   "shuffles": 10,
+   "differentPartitions": 0,
+   "fareMin": 136.9039666666667,
+   "fareMax": 136.9039666666667
+  },
+  "demo-12-amostra4": {
+   "deterministic": true,
+   "shuffles": 10,
+   "differentPartitions": 0,
+   "fareMin": 137.02643333333333,
+   "fareMax": 137.02643333333333
+  },
+  "demo-12-amostra5": {
+   "deterministic": true,
+   "shuffles": 10,
+   "differentPartitions": 0,
+   "fareMin": 159.61533333333335,
+   "fareMax": 159.61533333333335
+  },
+  "aglomerado-12": {
+   "deterministic": true,
+   "shuffles": 10,
+   "differentPartitions": 0,
+   "fareMin": 135.36158338596786,
+   "fareMax": 135.36158338596786
+  },
+  "espalhado-12": {
+   "deterministic": true,
+   "shuffles": 10,
+   "differentPartitions": 0,
+   "fareMin": 180.24612389576228,
+   "fareMax": 180.24612389576228
+  },
+  "misto-12": {
+   "deterministic": true,
+   "shuffles": 10,
+   "differentPartitions": 0,
+   "fareMin": 166.79046188927077,
+   "fareMax": 166.79046188927077
+  },
+  "demo-30": {
+   "deterministic": true,
+   "shuffles": 20,
+   "differentPartitions": 0,
+   "fareMin": 364.4372333333334,
+   "fareMax": 364.4372333333334
+  },
+  "aglomerado-100": {
+   "deterministic": true,
+   "shuffles": 10,
+   "differentPartitions": 0,
+   "fareMin": 850.9307100708586,
+   "fareMax": 850.9307100708586
+  },
+  "espalhado-100": {
+   "deterministic": true,
+   "shuffles": 10,
+   "differentPartitions": 0,
+   "fareMin": 1060.7182130732976,
+   "fareMax": 1060.7182130732976
+  },
+  "misto-100": {
+   "deterministic": true,
+   "shuffles": 10,
+   "differentPartitions": 0,
+   "fareMin": 1098.50418459675,
+   "fareMax": 1098.50418459675
+  }
+ }
+}
