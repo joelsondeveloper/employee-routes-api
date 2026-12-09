@@ -125,6 +125,13 @@ export async function createCandidateGroups(
   employees: EmployeeGeography[],
   routingProvider: RoutingProvider,
   optimizationConfig: OptimizationBehaviorConfig = NORMAL_OPTIMIZATION_CONFIG,
+  options: {
+    /**
+     * Hard detour rule: only join a car that stays valid (some visit order keeps
+     * every passenger within this detour). Omitted = legacy behaviour.
+     */
+    maxExtraDurationSeconds?: number;
+  } = {},
 ): Promise<CandidateGroup[]> {
   const sortedEmployees =
     sortByDistance(employees);
@@ -198,6 +205,10 @@ export async function createCandidateGroups(
       if (!evaluation.compatibility.routeAvailable) {
         console.debug("ROUTE_UNAVAILABLE", {candidateId: employee.employee.id,
           groupNumber: groups.indexOf(group) + 1, relations: evaluation.compatibility.unavailableRelations});
+        continue;
+      }
+      if (options.maxExtraDurationSeconds !== undefined &&
+          evaluation.compatibility.bestMaxExtraDurationSeconds > options.maxExtraDurationSeconds) {
         continue;
       }
       evaluations.push(evaluation);

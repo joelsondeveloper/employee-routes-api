@@ -83,7 +83,7 @@ export async function evaluateCandidateForGroup(
     group,
     roadCompatibility.roadScore,
     optimizationConfig,
-  ), routeAvailable: true };
+  ), routeAvailable: true, bestMaxExtraDurationSeconds: bestRoadCandidate.evaluation.maxExtraDurationSeconds };
   } catch (error) {
     if (!(error instanceof RouteUnavailableError)) throw error;
     return {directionScore: 0, proximityScore: 0, distanceScore: 0, roadScore: 0, finalScore: 0,

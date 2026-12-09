@@ -37,6 +37,7 @@ const result: EmployeeRouteOptimizationResult = {
       {pointId: e2.id, directDurationSeconds: 600, sharedDurationSeconds: 960, extraDurationSeconds: 360},
     ],
     violations: [{type: "MAX_EXTRA_DURATION", pointId: e2.id, actualValue: 960, limit: 900}],
+    estimatedFareBrl: 10.45,
   }],
   issues: [{
     type: "UNROUTABLE_EMPLOYEE",

@@ -109,6 +109,23 @@ export class ExecutionRoutingProvider implements RoutingProvider {
     }
   }
 
+  /**
+   * Durations and distances already in the snapshot, of any size, without
+   * calling the provider. Unknown or unavailable relations are Infinity.
+   * Waits for queued loads so it sees everything fetched so far.
+   */
+  async knownMetrics(points: RoutingPoint[]): Promise<{durations: number[][]; distances: number[][]}> {
+    await this.queue;
+    const durations = points.map(() => [] as number[]);
+    const distances = points.map(() => [] as number[]);
+    points.forEach((from, i) => points.forEach((to) => {
+      const metric = from === to ? {durationSeconds: 0, distanceMeters: 0} : this.cells.get(this.key(from, to));
+      durations[i]!.push(metric ? metric.durationSeconds : Number.POSITIVE_INFINITY);
+      distances[i]!.push(metric ? metric.distanceMeters : Number.POSITIVE_INFINITY);
+    }));
+    return {durations, distances};
+  }
+
   getMatrix(points: RoutingPoint[]): Promise<RoutingMatrix> {
     validateRoutingPoints(points);
     if (points.length > this.maxPoints) throw new Error("Matrix request exceeds batch size.");

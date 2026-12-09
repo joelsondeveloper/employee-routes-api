@@ -66,6 +66,8 @@ export interface RouteGroup {
   maxExtraDurationSeconds: number;
   passengerMetrics: PassengerMetric[];
   violations: RouteViolation[];
+  /** Estimated UberX fare of this car, R$ (an estimate, not a quote). */
+  estimatedFareBrl?: number;
 }
 
 export interface OptimizationIssue {
@@ -96,9 +98,18 @@ export interface OptimizationResponse {
   appliedOptimizationConfig?: AppliedOptimizationConfig;
   /** Provider requests and duration of this execution (informational). */
   diagnostics?: {externalCalls: number; durationMs: number};
+  /** Sum of the cars' estimated fares and the fare table used. */
+  estimatedCost?: {totalBrl: number; fare: {baseFare: number; perKm: number; perMinute: number; minimumFare: number; perStopFee: number}};
+  /** The other algorithm on the same matrix (Econômico ↔ Normal). Absent after manual edits. */
+  alternative?: {profile: "NORMAL" | "ECONOMIC"; estimatedCostBrl: number; groups: number; rejectedGroups: number};
 }
 
-export type OptimizationProfile = "NORMAL" | "CONSERVATIVE" | "CUSTOM";
+export type OptimizationProfile = "NORMAL" | "CONSERVATIVE" | "CUSTOM" | "ECONOMIC";
+
+/** Econômico: R$ added per minute of each passenger's detour (comfort term). */
+export interface EconomicConfigInput {
+  comfortPerDetourMinute: number;
+}
 
 /** Custom values use minutes at the HTTP boundary for human-friendly forms. */
 export interface OptimizationConfigInput {
@@ -112,7 +123,7 @@ export interface OptimizationConfigInput {
 
 export interface OptimizationRequestConfig {
   optimizationProfile: OptimizationProfile;
-  optimizationConfig?: OptimizationConfigInput;
+  optimizationConfig?: OptimizationConfigInput | EconomicConfigInput;
 }
 
 export interface AppliedOptimizationConfig {
@@ -122,6 +133,7 @@ export interface AppliedOptimizationConfig {
   maxDistanceDifferenceKm: number;
   maxAverageExtraDurationSeconds: number;
   maxExtraDurationSeconds: number;
+  comfortPerDetourMinute?: number;
 }
 
 export interface ManualRouteInput {

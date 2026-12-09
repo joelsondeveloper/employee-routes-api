@@ -12,8 +12,8 @@ import {EmployeeSelectionModal} from "../components/EmployeeSelectionModal";
 import type {Employee} from "../types/api";
 import {ManualRouteEditor} from "../components/ManualRouteEditor";
 import {buildUberPreview, internalJson, operationalCsv, routeText} from "../lib/route-export";
-import {formatElapsed} from "../lib/formatters";
-import {OptimizationSettings, defaultOptimizationRequest, optimizationConfigError} from "../components/OptimizationSettings";
+import {formatBrl, formatElapsed} from "../lib/formatters";
+import {OptimizationSettings, defaultOptimizationRequest, optimizationConfigError, profileLabel} from "../components/OptimizationSettings";
 import type {OptimizationRequestConfig} from "../types/api";
 
 /** Must match the backend limits (MAX_EMPLOYEES_PER_RUN and the guest cap). */
@@ -80,6 +80,20 @@ function IssuesPanel({result}: {result: OptimizationResponse}) {
   </section>;
 }
 
+const plural = (count: number, one: string, many: string) => `${count} ${count === 1 ? one : many}`;
+
+/** "Custo estimado: ~R$ X" plus, when available, a discreet line with the other algorithm on the same matrix. */
+function EstimatedCost({result}: {result: OptimizationResponse}) {
+  if (!result.estimatedCost) return null;
+  const {totalBrl, fare} = result.estimatedCost;
+  const alternative = result.alternative;
+  return <div className="estimated-cost">
+    <p><strong>Custo estimado: ~{formatBrl(totalBrl)}</strong></p>
+    <p className="section-note">Estimativa com a tarifa aproximada do UberX ({formatBrl(fare.baseFare)} + {formatBrl(fare.perKm)}/km + {formatBrl(fare.perMinute)}/min, mínimo {formatBrl(fare.minimumFare)} por carro). O valor real depende do app, do trânsito e da tarifa dinâmica.</p>
+    {alternative && <p className="section-note alternative-cost">{profileLabel(alternative.profile)} custaria ~{formatBrl(alternative.estimatedCostBrl)} · {plural(alternative.groups, "carro", "carros")} · {plural(alternative.rejectedGroups, "inválido", "inválidos")}</p>}
+  </div>;
+}
+
 function Results({result, manuallyModified, onEdit, onExport}: {result: OptimizationResponse; manuallyModified: boolean; onEdit: () => void; onExport: (kind: "uber" | "json" | "csv" | "text") => void}) {
   // No car selected at first: the map opens on the whole operation.
   const [selectedNumber, setSelectedNumber] = useState<number | undefined>(undefined);
@@ -89,8 +103,9 @@ function Results({result, manuallyModified, onEdit, onExport}: {result: Optimiza
   const anomalous = result.groups.filter(isAnomalousGroup);
   return <>
     <SummaryCards summary={result.summary} issueCount={result.issues.length} />
+    <EstimatedCost result={result} />
     {manuallyModified && <p className="section-note result-context">Modificada manualmente · métricas recalculadas</p>}
-    {result.optimizationProfile && <div className="result-context"><p className="section-note">Perfil aplicado: {result.optimizationProfile === "CONSERVATIVE" ? "Conservador (experimental)" : result.optimizationProfile === "CUSTOM" ? "Personalizado" : "Normal"}</p>{result.appliedOptimizationConfig && <details className="optimization-applied"><summary>Ver configuração aplicada</summary><span>Score mínimo: {result.appliedOptimizationConfig.minimumCompatibilityScore}</span><span>Direção: {result.appliedOptimizationConfig.maxDirectionDifference}° · proximidade: {result.appliedOptimizationConfig.maxProximityKm} km · diferença de distância: {result.appliedOptimizationConfig.maxDistanceDifferenceKm} km</span><span>Desvio rodoviário: {Math.round(result.appliedOptimizationConfig.maxAverageExtraDurationSeconds / 60)} min médio · {Math.round(result.appliedOptimizationConfig.maxExtraDurationSeconds / 60)} min máximo</span></details>}</div>}
+    {result.optimizationProfile && <div className="result-context"><p className="section-note">Perfil aplicado: {result.optimizationProfile === "CONSERVATIVE" ? "Conservador (experimental)" : profileLabel(result.optimizationProfile)}</p>{result.appliedOptimizationConfig && <details className="optimization-applied"><summary>Ver configuração aplicada</summary><span>Score mínimo: {result.appliedOptimizationConfig.minimumCompatibilityScore}</span><span>Direção: {result.appliedOptimizationConfig.maxDirectionDifference}° · proximidade: {result.appliedOptimizationConfig.maxProximityKm} km · diferença de distância: {result.appliedOptimizationConfig.maxDistanceDifferenceKm} km</span><span>Desvio rodoviário: {Math.round(result.appliedOptimizationConfig.maxAverageExtraDurationSeconds / 60)} min médio · {Math.round(result.appliedOptimizationConfig.maxExtraDurationSeconds / 60)} min máximo</span>{result.appliedOptimizationConfig.comfortPerDetourMinute !== undefined && <span>Conforto: {formatBrl(result.appliedOptimizationConfig.comfortPerDetourMinute)} por minuto de desvio · limite de 15 min por passageiro</span>}</details>}</div>}
     <div className="results-layout">
       <section className="groups-column" aria-labelledby="groups-title">
         <div className="section-heading"><div><h2 className="section-title" id="groups-title">Grupos de transporte</h2>

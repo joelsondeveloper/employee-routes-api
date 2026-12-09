@@ -42,6 +42,8 @@ export interface RouteGroupResponse {
   maxExtraDurationSeconds: number;
   passengerMetrics: PassengerMetricResponse[];
   violations: RouteViolationResponse[];
+  /** Estimated UberX fare of this car, R$ (not a quote). */
+  estimatedFareBrl: number;
 }
 
 export interface OptimizationIssueResponse {
@@ -64,7 +66,21 @@ export interface OptimizationSummaryResponse {
   averageOccupancy: number;
 }
 
-export type OptimizationProfileResponse = "NORMAL" | "CONSERVATIVE" | "CUSTOM";
+export type OptimizationProfileResponse = "NORMAL" | "CONSERVATIVE" | "CUSTOM" | "ECONOMIC";
+
+/** Sum of the cars' estimated fares and the fare table used. An estimate, not a quote. */
+export interface EstimatedCostResponse {
+  totalBrl: number;
+  fare: {baseFare: number; perKm: number; perMinute: number; minimumFare: number; perStopFee: number};
+}
+
+/** The other algorithm on the same matrix (ECONOMIC ↔ NORMAL), for a discreet comparison line. */
+export interface AlternativeResultResponse {
+  profile: "NORMAL" | "ECONOMIC";
+  estimatedCostBrl: number;
+  groups: number;
+  rejectedGroups: number;
+}
 
 export interface AppliedOptimizationConfigResponse {
   minimumCompatibilityScore: number;
@@ -73,6 +89,7 @@ export interface AppliedOptimizationConfigResponse {
   maxDistanceDifferenceKm: number;
   maxAverageExtraDurationSeconds: number;
   maxExtraDurationSeconds: number;
+  comfortPerDetourMinute?: number;
 }
 
 export interface OptimizeRoutesResponse {
@@ -82,6 +99,8 @@ export interface OptimizeRoutesResponse {
   optimizationProfile?: OptimizationProfileResponse;
   appliedOptimizationConfig?: AppliedOptimizationConfigResponse;
   diagnostics?: {externalCalls: number; durationMs: number};
+  estimatedCost: EstimatedCostResponse;
+  alternative?: AlternativeResultResponse;
 }
 
 export interface HttpErrorResponse {

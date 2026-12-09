@@ -15,6 +15,9 @@ import type {Employee} from "../employees/employee.types.js";
  * Layout: tight clusters (300 m to 1.5 km apart) that should share a car, plus
  * isolated people from 15 to 38 km away, so the optimizer has real decisions.
  *
+ * The guest screen defaults to the ECONOMIC profile: 9 cars, all accepted,
+ * ~R$ 322 estimated (see demo-expected-result.test.ts for the three profiles).
+ *
  * Expected result with the NORMAL profile and the real LocationIQ road matrix
  * (3 Matrix requests, ~2-3 s; regression-tested offline in
  * demo-expected-result.test.ts with the recorded matrix):

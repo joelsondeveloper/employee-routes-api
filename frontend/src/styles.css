@@ -367,3 +367,10 @@ button:focus-visible, a:focus-visible, summary:focus-visible, select:focus-visib
 .stop-badge.rejected { outline: 2px dashed var(--car-color, #1f6feb); outline-offset: 2px; }
 .legend-dot.by-car { background: conic-gradient(#0072B2 0 25%, #D55E00 0 50%, #009E73 0 75%, #CC79A7 0); }
 .legend-dot.dashed { background: transparent; border: 2px dashed #4f6b8a; box-sizing: border-box; }
+
+/* Estimated cost: one clear line, the caveat and the comparison stay quiet. */
+.estimated-cost { margin: 14px 0 0; line-height: 1.5; }
+.estimated-cost p { margin: 0; }
+.estimated-cost strong { font-size: 16px; font-variant-numeric: tabular-nums; }
+.estimated-cost .section-note { margin-top: 2px; }
+.alternative-cost { font-variant-numeric: tabular-nums; }

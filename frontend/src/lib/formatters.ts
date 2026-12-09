@@ -34,3 +34,10 @@ export function formatMinutes(seconds: number): string {
   if (minutes < 60) return `${minutes} min`;
   return `${Math.floor(minutes / 60)} h ${String(minutes % 60).padStart(2, "0")} min`;
 }
+
+const brl = new Intl.NumberFormat("pt-BR", {style: "currency", currency: "BRL"});
+
+/** "R$ 321,94" with a non-breaking space, so "R$" never wraps away from the number. */
+export function formatBrl(value: number): string {
+  return brl.format(value).replace(/\s/g, "\u00a0");
+}
